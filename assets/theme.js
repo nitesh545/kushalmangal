@@ -1,0 +1,632 @@
+/* Kushal Mangal theme. No build step and no libraries. */
+(() => {
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Messages ---------- */
+  let toastTimer;
+  function toast(message) {
+    const el = $('[data-toast]');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('is-visible'), 4000);
+  }
+
+  /* ---------- Light and dark ---------- */
+  const deviceDark = matchMedia('(prefers-color-scheme: dark)');
+
+  function setScheme(scheme) {
+    document.documentElement.dataset.theme = scheme;
+    $$('[data-scheme-toggle]').forEach((button) => button.setAttribute('aria-pressed', String(scheme === 'dark')));
+  }
+
+  function savedScheme() {
+    try { return localStorage.getItem('color-scheme'); } catch { return null; }
+  }
+
+  setScheme(document.documentElement.dataset.theme || 'light');
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('[data-scheme-toggle]')) return;
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    setScheme(next);
+    try { localStorage.setItem('color-scheme', next); } catch { /* Private mode: the choice lasts for this page. */ }
+  });
+  // Follow the device until the visitor picks for themselves.
+  deviceDark.addEventListener('change', () => {
+    if ($('[data-scheme-toggle][data-follow-device]') && !savedScheme()) setScheme(deviceDark.matches ? 'dark' : 'light');
+  });
+  document.addEventListener('shopify:section:load', () => setScheme(document.documentElement.dataset.theme));
+
+  /* ---------- Drawers, dialogs and menus ---------- */
+  function openDialog(id) {
+    const dialog = document.getElementById(id);
+    if (!dialog || dialog.open) return false;
+    dialog.showModal();
+    return true;
+  }
+
+  function closeDropdowns(except) {
+    $$('[data-dropdown] > button[aria-expanded="true"]').forEach((button) => {
+      if (button !== except) button.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    const opener = event.target.closest('[data-open]');
+    if (opener && !(event.metaKey || event.ctrlKey || event.shiftKey)) {
+      if (document.getElementById(opener.dataset.open)) {
+        event.preventDefault();
+        openDialog(opener.dataset.open);
+      }
+    }
+
+    if (event.target.closest('[data-close]')) event.target.closest('dialog')?.close();
+    if (event.target.matches('dialog')) {
+      const box = event.target.getBoundingClientRect();
+      const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside) event.target.close();
+    }
+
+    const menuButton = event.target.closest('[data-dropdown] > button');
+    if (menuButton) {
+      const open = menuButton.getAttribute('aria-expanded') === 'true';
+      closeDropdowns(menuButton);
+      menuButton.setAttribute('aria-expanded', String(!open));
+    } else if (!event.target.closest('[data-dropdown]')) {
+      closeDropdowns();
+    }
+
+    const video = event.target.closest('[data-video]');
+    if (video) {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.dataset.video)}?autoplay=1&rel=0&playsinline=1`;
+      iframe.title = video.dataset.title;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      video.replaceWith(iframe);
+      iframe.focus();
+    }
+
+    const role = event.target.closest('[data-role]');
+    if (role) {
+      const select = $('#career-role');
+      if (select) {
+        event.preventDefault();
+        select.value = role.dataset.role;
+        select.form.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+        $('#career-name').focus({ preventScroll: true });
+      }
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const open = $('[data-dropdown] > button[aria-expanded="true"]');
+    if (open) {
+      closeDropdowns();
+      open.focus();
+    }
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!event.target.closest('[data-dropdown]')) closeDropdowns();
+  });
+
+  /* ---------- Bag ---------- */
+  function drawerSectionId() {
+    return $('[data-cart-drawer]')?.dataset.sectionId;
+  }
+
+  function renderCart(html) {
+    const fresh = $('[data-cart]', new DOMParser().parseFromString(html, 'text/html'));
+    const current = $('[data-cart]');
+    if (!fresh || !current) return;
+    current.replaceWith(fresh);
+    $$('[data-cart-count]').forEach((badge) => {
+      badge.textContent = fresh.dataset.count;
+      badge.hidden = fresh.dataset.count === '0';
+    });
+  }
+
+  async function postCart(url, body) {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: body instanceof FormData ? { Accept: 'application/json' } : { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: body instanceof FormData ? body : JSON.stringify(body),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.description || data.message || '');
+    return data;
+  }
+
+  document.addEventListener('submit', async (event) => {
+    const form = event.target.closest('[data-add-form]');
+    if (!form || !window.themeRoutes) return;
+    event.preventDefault();
+    const button = event.submitter || $('[type="submit"]', form);
+    button?.setAttribute('aria-busy', 'true');
+    try {
+      const body = new FormData(form);
+      body.append('sections', drawerSectionId());
+      const data = await postCart(window.themeRoutes.cartAdd, body);
+      if ($('[data-cart-page]')) return location.reload();
+      renderCart(data.sections[drawerSectionId()]);
+      openDialog('cart-drawer');
+    } catch (error) {
+      toast(error.message || 'We could not add that to your bag. Check your connection and try again.');
+    } finally {
+      button?.removeAttribute('aria-busy');
+    }
+  });
+
+  document.addEventListener('click', async (event) => {
+    const link = event.target.closest('[data-cart-change]');
+    if (!link || !window.themeRoutes) return;
+    event.preventDefault();
+    const area = link.closest('[data-cart], .cart-page');
+    area?.setAttribute('aria-busy', 'true');
+    try {
+      const data = await postCart(window.themeRoutes.cartChange, {
+        line: Number(link.closest('[data-line]').dataset.line),
+        quantity: Number(link.dataset.cartChange),
+        sections: [drawerSectionId()],
+      });
+      if (link.closest('[data-cart-page]')) return location.reload();
+      renderCart(data.sections[drawerSectionId()]);
+      $('#cart-drawer [data-close]')?.focus();
+    } catch (error) {
+      toast(error.message || 'We could not change your bag. Check your connection and try again.');
+      area?.removeAttribute('aria-busy');
+    }
+  });
+
+  /* ---------- Search suggestions ---------- */
+  $$('[data-search]').forEach((form) => {
+    const input = $('[type="search"]', form);
+    const results = $('[data-search-results]', form);
+    let timer;
+    let request;
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      request?.abort();
+      const term = input.value.trim();
+      if (term.length < 2) {
+        results.replaceChildren();
+        return;
+      }
+      timer = setTimeout(async () => {
+        request = new AbortController();
+        const query = new URLSearchParams({ q: term, section_id: 'predictive-search', 'resources[type]': 'product', 'resources[limit]': '6' });
+        try {
+          const response = await fetch(`${window.themeRoutes.suggest}?${query}`, { signal: request.signal });
+          if (!response.ok) return;
+          const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+          results.replaceChildren(...page.body.querySelectorAll('.search-results, .search-results__none'));
+        } catch (error) { /* a newer search replaced this one */ }
+      }, 250);
+    });
+  });
+
+  /* ---------- Picture gallery ---------- */
+  function goToSlide(gallery, index) {
+    const track = $('[data-gallery-track]', gallery);
+    const slide = track.children[index];
+    if (slide) track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  }
+
+  $$('[data-gallery]').forEach((gallery) => {
+    const track = $('[data-gallery-track]', gallery);
+    const slides = [...track.children];
+    const thumbs = $$('[data-gallery-go]', gallery);
+    let current = 0;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.find((entry) => entry.isIntersecting);
+      if (!visible) return;
+      current = slides.indexOf(visible.target);
+      thumbs.forEach((thumb, i) => {
+        if (i === current) thumb.setAttribute('aria-current', 'true');
+        else thumb.removeAttribute('aria-current');
+      });
+    }, { root: track, threshold: 0.6 });
+    slides.forEach((slide) => observer.observe(slide));
+
+    const step = (by) => goToSlide(gallery, (current + by + slides.length) % slides.length);
+    thumbs.forEach((thumb) => thumb.addEventListener('click', () => goToSlide(gallery, Number(thumb.dataset.galleryGo))));
+    $('[data-gallery-prev]', gallery)?.addEventListener('click', () => step(-1));
+    $('[data-gallery-next]', gallery)?.addEventListener('click', () => step(1));
+    track.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      step(event.key === 'ArrowRight' ? 1 : -1);
+    });
+  });
+
+  /* ---------- Product page ---------- */
+  $$('[data-product]').forEach((root) => {
+    const form = $('#product-form', root);
+    if (!form) return;
+    const variants = JSON.parse($('[data-variants]', root).textContent);
+    const radios = $$('[data-option]', root);
+    const idInput = $('input[name="id"]', form);
+    const button = $('[data-add-button]', form);
+
+    const showMedia = (id) => {
+      const slides = $$('[data-gallery-track] > li', root);
+      const index = slides.findIndex((slide) => slide.dataset.mediaId === String(id));
+      if (index >= 0) goToSlide($('[data-gallery]', root), index);
+    };
+
+    $('[data-qty]', form).addEventListener('click', (event) => {
+      const step = event.target.closest('[data-step]');
+      if (!step) return;
+      const input = $('input', event.currentTarget);
+      input.value = Math.max(1, (Number(input.value) || 1) + Number(step.dataset.step));
+    });
+
+    const chosen = () => radios.filter((radio) => radio.checked).map((radio) => radio.value);
+    const find = (options) => variants.find((variant) => variant.options.every((value, i) => value === options[i]));
+
+    function markUnavailable() {
+      const options = chosen();
+      radios.forEach((radio) => {
+        const test = [...options];
+        test[radio.dataset.option - 1] = radio.value;
+        radio.classList.toggle('is-unavailable', !find(test)?.available);
+      });
+    }
+
+    radios.forEach((radio) => radio.addEventListener('change', () => {
+      const variant = find(chosen());
+      markUnavailable();
+      button.disabled = !variant?.available;
+      button.textContent = !variant ? 'Not made in this combination' : variant.available ? 'Add to bag' : 'Sold out';
+      if (!variant) return;
+      idInput.value = variant.id;
+      $('[data-price]', root).innerHTML = variant.price;
+      if (variant.media) showMedia(variant.media);
+      const url = new URL(location.href);
+      url.searchParams.set('variant', variant.id);
+      history.replaceState(null, '', url);
+    }));
+    if (radios.length) markUnavailable();
+  });
+
+  /* ---------- Small helpers ---------- */
+  $$('[data-auto-submit]').forEach((select) => select.addEventListener('change', () => select.form.requestSubmit()));
+
+  $$('[data-faq]').forEach((root) => {
+    const input = $('[data-faq-filter]', root);
+    input.addEventListener('input', () => {
+      const term = input.value.trim().toLowerCase();
+      let matches = 0;
+      $$('details', root).forEach((item) => {
+        const match = item.textContent.toLowerCase().includes(term);
+        item.hidden = !match;
+        if (match) matches += 1;
+      });
+      $('[data-faq-none]', root).hidden = matches > 0;
+    });
+  });
+
+  // Show a form dialog again after Shopify reloads the page with its result.
+  $$('dialog .form-success, dialog .form-error').forEach((el) => {
+    const dialog = el.closest('dialog');
+    if (dialog && !dialog.open) dialog.showModal();
+  });
+
+  // The background video is decoration, so it stays still for people who ask for less motion.
+  if (reducedMotion.matches) {
+    $$('[data-hero-video]').forEach((video) => {
+      video.removeAttribute('autoplay');
+      video.pause();
+    });
+  }
+
+  /* ---------- Reels in the hero ----------
+     Plays one video at a time and moves to the next one when it ends.
+     Each kind of reel gives back the same small set of actions:
+       play(), pause(), stop(), setMuted(bool)
+     and calls onEnd() when finished and onProgress(0..1) while playing. */
+
+  let youtubeApi;
+  function loadYouTube() {
+    youtubeApi ||= new Promise((resolve, reject) => {
+      if (window.YT?.Player) return resolve(window.YT);
+      const previous = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        previous?.();
+        resolve(window.YT);
+      };
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.onerror = () => {
+        youtubeApi = null;
+        reject(new Error('YouTube could not be loaded'));
+      };
+      document.head.append(script);
+    });
+    return youtubeApi;
+  }
+
+  function youtubeId(link) {
+    return link.match(/(?:youtu\.be\/|\/shorts\/|\/embed\/|\/live\/|[?&]v=)([\w-]{11})/)?.[1];
+  }
+  function instagramCode(link) {
+    return link.match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([\w-]+)/)?.[1];
+  }
+
+  // Counts time only while running. Used where no real video tells us when it ends.
+  function createTimer(seconds, hooks) {
+    let elapsed = 0;
+    let last = 0;
+    let frame = 0;
+    const tick = (now) => {
+      elapsed += Math.min(now - last, 250);
+      last = now;
+      hooks.onProgress(Math.min(elapsed / (seconds * 1000), 1));
+      if (elapsed >= seconds * 1000) {
+        frame = 0;
+        hooks.onEnd();
+      } else {
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    return {
+      start() {
+        if (frame) return;
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      },
+      pause() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      },
+      reset() {
+        this.pause();
+        elapsed = 0;
+      },
+    };
+  }
+
+  const reelKinds = {
+    sample(slide, hooks) {
+      const timer = createTimer(Number(slide.dataset.seconds), hooks);
+      return { play: () => timer.start(), pause: () => timer.pause(), stop: () => timer.reset(), setMuted() {} };
+    },
+
+    file(slide, hooks) {
+      const video = $('video', slide);
+      let wanted = false;
+      video.muted = true;
+      video.addEventListener('ended', hooks.onEnd);
+      video.addEventListener('timeupdate', () => {
+        if (video.duration) hooks.onProgress(video.currentTime / video.duration);
+      });
+      video.addEventListener('error', hooks.onFail);
+      $$('source', video).at(-1)?.addEventListener('error', hooks.onFail);
+      return {
+        play() {
+          wanted = true;
+          video.play().catch((error) => {
+            if (!wanted || error.name === 'AbortError') return;
+            if (error.name === 'NotAllowedError') hooks.onBlocked();
+            else hooks.onFail();
+          });
+        },
+        pause() {
+          wanted = false;
+          video.pause();
+        },
+        stop() {
+          wanted = false;
+          video.pause();
+          video.currentTime = 0;
+        },
+        setMuted(muted) { video.muted = muted; },
+      };
+    },
+
+    youtube(slide, hooks) {
+      const id = youtubeId(slide.dataset.link);
+      let player;
+      let ready = false;
+      let wanted = false;
+      let muted = true;
+      let poll;
+      let created = false;
+
+      async function create() {
+        created = true;
+        try {
+          const YT = await loadYouTube();
+          const holder = document.createElement('div');
+          $('[data-reel-frame]', slide).replaceChildren(holder);
+          player = new YT.Player(holder, {
+            videoId: id,
+            host: 'https://www.youtube-nocookie.com',
+            playerVars: { autoplay: 0, mute: 1, playsinline: 1, controls: 0, rel: 0, disablekb: 1, fs: 0, origin: location.origin },
+            events: {
+              onReady() {
+                ready = true;
+                player.getIframe().title = slide.getAttribute('aria-label');
+                player.getIframe().tabIndex = -1;
+                if (muted) player.mute(); else player.unMute();
+                if (wanted) player.playVideo();
+              },
+              onStateChange(event) {
+                clearInterval(poll);
+                if (event.data === YT.PlayerState.ENDED && wanted) hooks.onEnd();
+                if (event.data === YT.PlayerState.PLAYING) {
+                  if (!wanted) return player.pauseVideo();
+                  poll = setInterval(() => hooks.onProgress(player.getCurrentTime() / (player.getDuration() || 1)), 200);
+                }
+              },
+              onError: hooks.onFail,
+            },
+          });
+        } catch (error) {
+          created = false;
+          hooks.onFail();
+        }
+      }
+
+      return {
+        play() {
+          if (!id) return hooks.onFail();
+          wanted = true;
+          if (ready) player.playVideo();
+          else if (!created) create();
+        },
+        pause() {
+          wanted = false;
+          if (ready) player.pauseVideo();
+        },
+        stop() {
+          wanted = false;
+          clearInterval(poll);
+          if (ready) {
+            player.pauseVideo();
+            player.seekTo(0, true);
+          }
+        },
+        setMuted(value) {
+          muted = value;
+          if (ready) player[value ? 'mute' : 'unMute']();
+        },
+      };
+    },
+
+    // Instagram's embed cannot autoplay or report when a reel ends, so this one runs on a clock.
+    // When a visitor taps into the reel, the clock starts again so they can watch it.
+    instagram(slide, hooks) {
+      const code = instagramCode(slide.dataset.link);
+      const frame = $('[data-reel-frame]', slide);
+      const timer = createTimer(Number(slide.dataset.seconds), hooks);
+      let running = false;
+      window.addEventListener('blur', () => {
+        if (!running || !frame.contains(document.activeElement)) return;
+        timer.reset();
+        timer.start();
+      });
+      return {
+        play() {
+          if (!code) return hooks.onFail();
+          if (!frame.firstElementChild) {
+            const iframe = document.createElement('iframe');
+            iframe.src = `https://www.instagram.com/reel/${code}/embed/`;
+            iframe.title = slide.getAttribute('aria-label');
+            iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+            frame.append(iframe);
+          }
+          running = true;
+          timer.start();
+        },
+        pause() {
+          running = false;
+          timer.pause();
+        },
+        stop() {
+          running = false;
+          timer.reset();
+          frame.replaceChildren();
+        },
+        setMuted() {},
+      };
+    },
+  };
+
+  function setUpReels(root) {
+    if (root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const slides = $$('[data-reel]', root);
+    const bars = $$('.reels__progress i', root);
+    const playButton = $('[data-reel-play]', root);
+    const muteButton = $('[data-reel-mute]', root);
+    let current = 0;
+    let userPaused = reducedMotion.matches;
+    let onScreen = false;
+    let muted = true;
+    let failures = 0;
+
+    const reels = slides.map((slide, index) => reelKinds[slide.dataset.reel](slide, {
+      onEnd() {
+        if (index !== current) return;
+        failures = 0;
+        show(current + 1);
+      },
+      onProgress(value) {
+        if (index !== current) return;
+        failures = 0;
+        bars[index].style.transform = `scaleX(${value})`;
+      },
+      // Skip a video that cannot play. Stop once every one of them has failed in a row.
+      onFail() {
+        if (index !== current) return;
+        failures += 1;
+        if (failures < slides.length) show(current + 1);
+        else pauseByUser();
+      },
+      onBlocked: pauseByUser,
+    }));
+
+    function pauseByUser() {
+      userPaused = true;
+      update();
+    }
+
+    function update() {
+      const playing = !userPaused && onScreen && !document.hidden;
+      root.classList.toggle('is-playing', !userPaused);
+      playButton.setAttribute('aria-label', userPaused ? 'Play video' : 'Pause video');
+      reels[current][playing ? 'play' : 'pause']();
+    }
+
+    function show(index) {
+      reels[current].stop();
+      slides[current].classList.remove('is-active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('is-active');
+      bars.forEach((bar, i) => { bar.style.transform = `scaleX(${i < current ? 1 : 0})`; });
+      const kind = slides[current].dataset.reel;
+      root.classList.toggle('has-instagram', kind === 'instagram');
+      muteButton.hidden = kind !== 'file' && kind !== 'youtube';
+      reels[current].setMuted(muted);
+      update();
+    }
+
+    playButton.addEventListener('click', () => {
+      userPaused = !userPaused;
+      failures = 0;
+      update();
+    });
+    muteButton.addEventListener('click', () => {
+      muted = !muted;
+      root.classList.toggle('has-sound', !muted);
+      muteButton.setAttribute('aria-label', muted ? 'Turn sound on' : 'Turn sound off');
+      reels[current].setMuted(muted);
+    });
+    $('[data-reel-prev]', root)?.addEventListener('click', () => show(current - 1));
+    $('[data-reel-next]', root)?.addEventListener('click', () => show(current + 1));
+
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      update();
+    }, { threshold: 0.4 }).observe(root);
+    document.addEventListener('visibilitychange', update);
+
+    // Jump to a reel when it is selected in the Shopify theme editor.
+    root.addEventListener('shopify:block:select', (event) => {
+      const index = slides.indexOf(event.target);
+      if (index >= 0) show(index);
+    });
+
+    show(0);
+  }
+
+  const setUpAllReels = (root = document) => $$('[data-reels]', root).forEach(setUpReels);
+  setUpAllReels();
+  document.addEventListener('shopify:section:load', (event) => setUpAllReels(event.target));
+})();
