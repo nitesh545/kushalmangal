@@ -210,9 +210,8 @@ dialog::backdrop { background: rgb(24 45 33 / .55); }
 .reel.is-active { visibility: visible; }
 .reel > video, .reel > svg, .reel [data-reel-frame], .reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .reel--youtube iframe { pointer-events: none; }
-.reel--sample *, .reel--sample *::before { animation-play-state: paused !important; }
-.is-playing .reel--sample.is-active * { animation-play-state: running !important; }
-.reel--sample:not(.is-active) * { animation: none !important; }
+.reel > .scene { position: absolute; inset: 0; }
+.reel .scene__note { inset: 24px 10px auto; width: fit-content; }
 .reel__caption { position: absolute; inset: auto 0 0; padding: 56px 16px 64px; font-weight: 600; font-size: 1.125rem; line-height: 1.25; background: linear-gradient(transparent, rgb(16 36 24 / .85) 62%); pointer-events: none; }
 .reel--instagram .reel__caption { display: none; }
 .reels__progress { position: absolute; z-index: 2; inset: 10px 10px auto; display: flex; gap: 5px; pointer-events: none; }
@@ -255,9 +254,13 @@ dialog::backdrop { background: rgb(24 45 33 / .55); }
 .kind__text > span { color: var(--muted); }
 .kind a:hover b { text-decoration: underline; text-underline-offset: 5px; }
 
-.scene { position: relative; width: 100%; height: 100%; overflow: hidden; }
-.scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.scene span { position: absolute; left: 12px; bottom: 12px; padding: 3px 10px; border-radius: 999px; background: rgb(20 44 30 / .82); color: var(--cream); font-size: .75rem; line-height: 1.5; }
+.scene { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; background: var(--green-dark); }
+.scene img, .scene canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.scene canvas { animation: scene-in .8s; }
+@keyframes scene-in { from { opacity: 0; } }
+:is(.farm-gallery, .split__media) .scene { aspect-ratio: 4 / 3; height: auto; border-radius: var(--radius); }
+.scene__note { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 3px 10px; border-radius: 12px; background: rgb(16 30 20 / .72); color: var(--cream); font-size: .6875rem; line-height: 1.5; }
+.scene__note a { color: inherit; text-underline-offset: 2px; }
 
 .process { background: var(--green); color: var(--on-green); padding-block: var(--band); }
 .process__head { display: grid; gap: 12px 48px; margin-bottom: clamp(32px, 4vw, 56px); }
