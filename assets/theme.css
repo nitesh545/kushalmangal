@@ -167,8 +167,8 @@ dialog::backdrop { background: rgb(24 45 33 / .55); }
 .hero { --hero-ink: var(--sand); position: relative; z-index: 1; isolation: isolate; overflow: clip; display: grid; background: var(--green-dark); color: var(--hero-ink); }
 .hero--dark { --hero-ink: var(--green); }
 .hero__media { position: relative; z-index: -1; grid-area: 1 / 1; overflow: hidden; }
-.hero__media > * { position: absolute; inset: auto 0 0; width: 100%; height: min(64%, 110vw); object-fit: cover; object-position: 50% 60%; -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%); }
-.hero__media .hero__desktop { display: none; }
+.hero__media picture { display: contents; }
+.hero__media :is(img, video) { position: absolute; inset: auto 0 0; width: 100%; height: min(64%, 110vw); object-fit: cover; object-position: 50% 60%; -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%); }
 .hero__media::after { content: ''; position: absolute; inset: auto 0 0; height: 150px; background: linear-gradient(transparent, rgb(20 44 30 / .88) 72%); }
 .hero--dark .hero__media { background: var(--sand); }
 .hero--dark .hero__media::after { background: linear-gradient(transparent, rgb(234 221 198 / .9) 72%); }
@@ -189,11 +189,9 @@ dialog::backdrop { background: rgb(24 45 33 / .55); }
 .hero :focus-visible { outline-color: #fff; }
 @media (min-width: 760px) {
   .hero__media { position: absolute; inset: 0; }
-  .hero__media > * { inset: 0; height: 100%; object-position: 50% 78%; -webkit-mask-image: none; mask-image: none; }
+  .hero__media :is(img, video) { inset: 0; height: 100%; object-position: 50% 78%; -webkit-mask-image: none; mask-image: none; }
   .hero__media::before { content: ''; position: absolute; z-index: 1; inset: 0 45% 0 0; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent); mask-image: linear-gradient(90deg, #000 45%, transparent); }
   .hero__media::after { z-index: 1; }
-  .hero__media .hero__desktop { display: block; }
-  .hero__media .hero__mobile { display: none; }
   .hero__media::after { inset: 0; height: auto; background: linear-gradient(90deg, rgb(20 44 30 / calc(var(--overlay) + .22)) 0%, rgb(20 44 30 / var(--overlay)) 32%, rgb(20 44 30 / 0) 62%); }
   .hero--dark .hero__media::after { background: linear-gradient(90deg, rgb(234 221 198 / calc(var(--overlay) + .22)) 0%, rgb(234 221 198 / var(--overlay)) 32%, rgb(234 221 198 / 0) 62%); }
   .hero__inner { display: grid; grid-template-columns: 1fr auto; gap: 32px; min-height: min(calc(100svh - 118px), 860px); padding: clamp(32px, 4vw, 56px) max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))) clamp(28px, 3vw, 44px); }
@@ -211,6 +209,7 @@ dialog::backdrop { background: rgb(24 45 33 / .55); }
 .reel > video, .reel > svg, .reel [data-reel-frame], .reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .reel--youtube iframe { pointer-events: none; }
 .reel > .scene { position: absolute; inset: 0; }
+.reel:not(.is-active) .scene img { display: none; } /* Not fetched until its turn. */
 .reel .scene__note { inset: 24px 10px auto; width: fit-content; }
 .reel__caption { position: absolute; inset: auto 0 0; padding: 56px 16px 64px; font-weight: 600; font-size: 1.125rem; line-height: 1.25; background: linear-gradient(transparent, rgb(16 36 24 / .85) 62%); pointer-events: none; }
 .reel--instagram .reel__caption { display: none; }

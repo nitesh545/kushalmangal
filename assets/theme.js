@@ -9,6 +9,9 @@
   function toast(message) {
     const el = $('[data-toast]');
     if (!el) return;
+    // An open dialog covers the rest of the page, so the message has to be inside it to be seen and read out.
+    const home = $$('dialog[open]').at(-1) || document.body;
+    if (el.parentElement !== home) home.append(el);
     el.textContent = message;
     el.classList.add('is-visible');
     clearTimeout(toastTimer);
@@ -247,9 +250,18 @@
       headers: body instanceof FormData ? { Accept: 'application/json' } : { Accept: 'application/json', 'Content-Type': 'application/json' },
       body: body instanceof FormData ? body : JSON.stringify(body),
     });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.description || data.message || '');
-    return data;
+    const data = await response.json().catch(() => null);
+    if (response.ok && data) return data;
+    // Shopify writes its description for shoppers. Other errors are not fit to show.
+    const error = new Error(`The bag answered ${response.status}`);
+    if (typeof data?.description === 'string') error.forShopper = data.description;
+    throw error;
+  }
+
+  // The bag page reloads after a change, so a note that is still being written is saved first.
+  async function saveNote() {
+    const note = $('#cart-note');
+    if (note && note.value !== note.defaultValue) await postCart(window.themeRoutes.cartUpdate, { note: note.value });
   }
 
   document.addEventListener('submit', async (event) => {
@@ -259,6 +271,7 @@
     const button = event.submitter || $('[type="submit"]', form);
     button?.setAttribute('aria-busy', 'true');
     try {
+      await saveNote();
       const body = new FormData(form);
       body.append('sections', drawerSectionId());
       const data = await postCart(window.themeRoutes.cartAdd, body);
@@ -266,7 +279,7 @@
       renderCart(data.sections[drawerSectionId()]);
       openDialog('cart-drawer');
     } catch (error) {
-      toast(error.message || 'We could not add that to your bag. Check your connection and try again.');
+      toast(error.forShopper || 'We could not add that to your bag. Check your connection and try again.');
     } finally {
       button?.removeAttribute('aria-busy');
     }
@@ -279,6 +292,7 @@
     const area = link.closest('[data-cart], .cart-page');
     area?.setAttribute('aria-busy', 'true');
     try {
+      await saveNote();
       const data = await postCart(window.themeRoutes.cartChange, {
         line: Number(link.closest('[data-line]').dataset.line),
         quantity: Number(link.dataset.cartChange),
@@ -288,7 +302,7 @@
       renderCart(data.sections[drawerSectionId()]);
       $('#cart-drawer [data-close]')?.focus();
     } catch (error) {
-      toast(error.message || 'We could not change your bag. Check your connection and try again.');
+      toast(error.forShopper || 'We could not change your bag. Check your connection and try again.');
       area?.removeAttribute('aria-busy');
     }
   });

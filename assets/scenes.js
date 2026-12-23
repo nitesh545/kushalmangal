@@ -202,6 +202,7 @@
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     item.context.drawImage(screen, 0, screen.height - h, w, h, 0, 0, w, h);
     if (!canvas.isConnected) {
+      item.since = now;
       el.querySelector('img').after(canvas);
       el.classList.add('is-live');
     }
@@ -212,6 +213,17 @@
     if (!near || !canvas || !look) return false;
     const reel = el.closest('[data-reel]');
     return !reel || !canvas.isConnected || (reel.classList.contains('is-active') && el.closest('[data-reels]').classList.contains('is-playing'));
+  }
+
+  // A reel's photo is only fetched when it is showing, or up next and the one before it is under way.
+  function isDue({ el, near, canvas, loading, look }) {
+    if (!near || canvas || loading || !look) return false;
+    const reel = el.closest('[data-reel]');
+    if (!reel || reel.classList.contains('is-active')) return true;
+    const all = [...reel.parentElement.querySelectorAll('[data-reel]')];
+    const before = all[(all.indexOf(reel) - 1 + all.length) % all.length];
+    const shown = items.find((item) => before.contains(item.el));
+    return Boolean(before.classList.contains('is-active') && shown?.canvas?.isConnected && clock - shown.since > 3000);
   }
 
   let last = 0;
@@ -227,6 +239,7 @@
     clock += Math.min(gap, 100);
     last = now;
     items.filter(isRunning).forEach((item) => draw(item, clock));
+    items.filter(isDue).forEach(prepare);
   }
   function update() {
     const wanted = !document.hidden && items.some((item) => item.near && item.look);
@@ -238,7 +251,6 @@
     for (const entry of entries) {
       const item = items.find(({ el }) => el === entry.target);
       item.near = entry.isIntersecting;
-      if (item.near) prepare(item);
     }
     update();
   }, { rootMargin: '150px' });
