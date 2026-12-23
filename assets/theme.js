@@ -114,6 +114,117 @@
     if (!event.target.closest('[data-dropdown]')) closeDropdowns();
   });
 
+  /* ---------- Glass: reflections follow the pointer, edges bend what is behind ---------- */
+  const glass = '.button--glass, .nav button, .nav__pages a, .header__bar .icon-button';
+  // Only Chromium can use an SVG filter on a backdrop. Other browsers keep the plain CSS glass.
+  const canBend = Boolean(window.chrome || navigator.userAgentData) && !matchMedia('(prefers-reduced-transparency: reduce)').matches;
+  let lensRoot;
+  let lensCount = 0;
+
+  // Draws how far each pixel moves: nothing in the middle, more towards the rounded edge.
+  function lensMap(width, height) {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d');
+    const image = context.createImageData(width, height);
+    const radius = Math.min(width, height) / 2;
+    const depth = radius * 0.85;
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        const px = x + 0.5 - width / 2;
+        const py = y + 0.5 - height / 2;
+        const qx = Math.sign(px) * Math.max(Math.abs(px) - (width / 2 - radius), 0);
+        const qy = Math.sign(py) * Math.max(Math.abs(py) - (height / 2 - radius), 0);
+        const length = Math.hypot(qx, qy) || 1;
+        const edge = Math.min(Math.max(1 - (radius - length) / depth, 0), 1);
+        const bend = edge * edge * 127;
+        image.data.set([128 - (qx / length) * bend, 128 - (qy / length) * bend, 128, 255], (y * width + x) * 4);
+      }
+    }
+    context.putImageData(image, 0, 0);
+    return canvas.toDataURL();
+  }
+
+  function addLens(el) {
+    const width = el.offsetWidth;
+    const height = el.offsetHeight;
+    const size = `${width}x${height}`;
+    if (!canBend || !width || !height || el.dataset.lens === size) return;
+    el.dataset.lens = size;
+    if (!lensRoot) {
+      lensRoot = document.createElement('div');
+      lensRoot.setAttribute('aria-hidden', 'true');
+      lensRoot.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+      document.body.append(lensRoot);
+    }
+    const id = `lens-${lensCount += 1}`;
+    const map = lensMap(width, height);
+    const filter = (name, scale) => `<filter id="${name}" x="0" y="0" width="${width}" height="${height}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${map}" x="0" y="0" width="${width}" height="${height}" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+    lensRoot.insertAdjacentHTML('beforeend', `<svg width="0" height="0">${filter(id, height * 0.7)}${filter(`${id}-deep`, height * 1.3)}</svg>`);
+    el.style.setProperty('--lens', `url(#${id})`);
+    el.style.setProperty('--lens-deep', `url(#${id}-deep)`);
+  }
+
+  document.addEventListener('pointermove', (event) => {
+    const el = event.target.closest?.(glass);
+    if (!el) return;
+    addLens(el);
+    const box = el.getBoundingClientRect();
+    el.style.setProperty('--glass-x', `${event.clientX - box.left}px`);
+    el.style.setProperty('--glass-y', `${event.clientY - box.top}px`);
+  }, { passive: true });
+
+  // Keeps the pressed look long enough to be seen on a quick tap.
+  document.addEventListener('pointerdown', (event) => {
+    const el = event.target.closest?.(glass);
+    if (!el) return;
+    addLens(el);
+    el.classList.add('is-pressed');
+    setTimeout(() => el.classList.remove('is-pressed'), 450);
+  }, { passive: true });
+
+  /* ---------- Sugarcane: starts just below the hero ---------- */
+  function placeCane() {
+    const cane = $('[data-cane]');
+    const hero = $('.hero');
+    if (cane && hero) cane.style.setProperty('--cane-start', `${hero.offsetHeight + 24}px`);
+  }
+  if ($('[data-cane]') && $('.hero')) new ResizeObserver(placeCane).observe($('.hero'));
+
+  /* ---------- Certificates and achievements ---------- */
+  function setUpCarousel(root) {
+    const track = $('[data-carousel-track]', root);
+    const arrows = $('[data-carousel-arrows]', root);
+    const previous = $('[data-carousel-prev]', root);
+    const next = $('[data-carousel-next]', root);
+    const update = () => {
+      const end = track.scrollWidth - track.clientWidth;
+      arrows.hidden = end < 8;
+      previous.disabled = track.scrollLeft < 8;
+      next.disabled = track.scrollLeft > end - 8;
+    };
+    const move = (direction) => track.scrollBy({ left: direction * track.clientWidth * 0.8, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+  }
+  $$('[data-carousel]').forEach(setUpCarousel);
+  document.addEventListener('shopify:section:load', (event) => {
+    $$('[data-carousel]', event.target).forEach(setUpCarousel);
+    placeCane();
+  });
+
+  /* ---------- Gift message: only sent when the panel is open ---------- */
+  $$('[data-gift]').forEach((panel) => {
+    const fields = $('fieldset', panel);
+    const sync = () => { fields.disabled = !panel.open; };
+    if (new URLSearchParams(location.search).has('gift')) panel.open = true;
+    sync();
+    panel.addEventListener('toggle', sync);
+  });
+
   /* ---------- Bag ---------- */
   function drawerSectionId() {
     return $('[data-cart-drawer]')?.dataset.sectionId;

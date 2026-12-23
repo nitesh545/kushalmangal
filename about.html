@@ -2,11 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#224832">
     <link rel="icon" type="image/png" href="assets/favicon.png"><title>
   About | Kushal Mangal Organic Farms</title>
+<meta name="robots" content="noindex">
 
 <meta property="og:site_name" content="Kushal Mangal Organic Farms">
 <meta property="og:url" content="">
@@ -94,12 +94,12 @@
       --font-body: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
     
     --green: #224832;
-    --beige: #EADDC6;
     --brown: #7A4E2E;
+    --earth: #7A4E2E;
     --gold: #C69A4B;
     --leaf: #7B8F54;
     --terracotta: #B66A4A;
-    --bg: #F8F5EB;
+    --bg: #EADDC6;
     --logo-width: 170px;
     --ink: #1E3226;
     --cream: #F8F5EB;
@@ -107,6 +107,12 @@
     --dark-bg: #14211A;
     --dark-ink: #F1EBDC;
   }
+  
+    .cane__top { background-image: url('assets/cane-top-olive.svg'); }
+    .cane__stem { background-image: url('assets/cane-olive.svg'); }
+    [data-theme='dark'] .cane__top { background-image: url('assets/cane-top-beige.svg'); }
+    [data-theme='dark'] .cane__stem { background-image: url('assets/cane-beige.svg'); }
+  
 </style>
 
     <link rel="stylesheet" href="assets/theme.css">
@@ -154,7 +160,7 @@
           </div>
         </li>
       </ul>
-      <ul class="nav__pages"><li><a href="about.html" aria-current="page">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul class="nav__pages"><li><a href="gifting.html">Gifting</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul>
     </nav>
 
     <div class="header__actions"><button class="icon-button header__scheme" type="button" data-scheme-toggle data-follow-device aria-pressed="false" aria-label="Dark mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>
@@ -178,7 +184,7 @@
     <ul class="drawer__types"><li><a href="collection-plain-jaggery-cubes.html">Plain Jaggery Cubes</a></li><li><a href="collection-flavoured-jaggery-cubes.html">Flavoured Jaggery Cubes</a></li><li><a href="collection-plain-jaggery-powder.html">Plain Jaggery Powder</a></li><li><a href="collection-flavoured-jaggery-powder.html">Flavoured Jaggery Powder</a></li><li><a href="collection-liquid-jaggery.html">Liquid Jaggery</a></li><li><a href="collection-jaggery-bars.html">Jaggery Bars</a></li></ul>
     <p class="drawer__label">More from the farm</p>
     <ul class="drawer__types"><li><span class="future"><span>A2 Ghee</span><small>Coming soon</small></span></li><li><span class="future"><span>Pulses</span><small>Coming soon</small></span></li><li><span class="future"><span>Grains & Cereals</span><small>Coming soon</small></span></li></ul>
-    <ul class="drawer__pages"><li><a href="about.html" aria-current="page">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul><button class="scheme-switch" type="button" data-scheme-toggle aria-pressed="false">Dark mode<span aria-hidden="true"></span></button></div>
+    <ul class="drawer__pages"><li><a href="gifting.html">Gifting</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul><button class="scheme-switch" type="button" data-scheme-toggle aria-pressed="false">Dark mode<span aria-hidden="true"></span></button></div>
 </dialog>
 
 <dialog class="search-dialog" id="search-dialog" aria-label="Search">
@@ -208,17 +214,21 @@
       <h1>We grow the cane, and we make the jaggery</h1>
       <div class="rte rte--large"><p>Placeholder for the approved brand story. Say who started the farm, where it is, and how long the family has worked it.</p><p>Then say what the farm believes in, and why you now sell straight to families.</p></div>
     </div>
-    <div class="split__media"><div class="photo-slot">
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 58c18-10 34-12 50-8 14-5 26-5 38 0M4 86c14-16 26-24 44-32M26 88c8-14 16-24 28-34M50 88c3-12 6-22 10-35M74 88c-1-12-3-22-7-36M34 48V32l14-10 16 10v16M42 48V38h8v10M30 34l18-14 20 14M80 46V34M80 34c-8-2-8-14 0-16 8 2 8 14 0 16z"/></svg>
-<p>Photo of the farm</p></div></div>
+    <div class="split__media"><div class="scene">
+  <img src="assets/placeholder-scene-fields.svg" width="800" height="600" loading="lazy" alt="">
+  <span>Sample</span>
+</div>
+</div>
   </div>
 </div>
 
 </div><div id="shopify-section-founder" class="shopify-section"><section class="founder">
   <div class="wrap founder__inner">
-    <div class="video-link"><div class="photo-slot">
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="48" cy="34" r="16"/><path d="M16 88c2-20 14-30 32-30s30 10 32 30M30 28c8 0 14-3 18-8 4 5 8 7 16 8"/></svg>
-<p>Video goes here</p></div></div>
+    <div class="video-link"><div class="scene">
+  <img src="assets/placeholder-scene-founder.svg" width="800" height="600" loading="lazy" alt="">
+  <span>Sample video</span>
+</div>
+</div>
 
     <figure>
       <blockquote>Placeholder for one or two sentences in the founder’s own words, about why the farm works the way it does.</blockquote>
@@ -232,22 +242,28 @@
   <div class="wrap">
     <div class="section-head"><h2>The family and team</h2></div>
     <ul class="grid grid--three"><li >
-          <div class="card__media">
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="48" cy="34" r="16"/><path d="M16 88c2-20 14-30 32-30s30 10 32 30M30 28c8 0 14-3 18-8 4 5 8 7 16 8"/></svg>
+          <div class="card__media"><div class="scene">
+  <img src="assets/placeholder-scene-person-1.svg" width="800" height="600" loading="lazy" alt="">
+  <span>Sample</span>
+</div>
 </div>
           <h3 class="card__title">Founder’s name</h3>
           <p class="card__note">Founder</p>
           <div class="card__bio"><p>Two lines about them and what they look after on the farm.</p></div>
         </li><li >
-          <div class="card__media">
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="48" cy="34" r="16"/><path d="M16 88c2-20 14-30 32-30s30 10 32 30M30 28c8 0 14-3 18-8 4 5 8 7 16 8"/></svg>
+          <div class="card__media"><div class="scene">
+  <img src="assets/placeholder-scene-person-2.svg" width="800" height="600" loading="lazy" alt="">
+  <span>Sample</span>
+</div>
 </div>
           <h3 class="card__title">Manager’s name</h3>
           <p class="card__note">Farm manager</p>
           <div class="card__bio"><p>Two lines about them and what they look after on the farm.</p></div>
         </li><li >
-          <div class="card__media">
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="48" cy="34" r="16"/><path d="M16 88c2-20 14-30 32-30s30 10 32 30M30 28c8 0 14-3 18-8 4 5 8 7 16 8"/></svg>
+          <div class="card__media"><div class="scene">
+  <img src="assets/placeholder-scene-person-3.svg" width="800" height="600" loading="lazy" alt="">
+  <span>Sample</span>
+</div>
 </div>
           <h3 class="card__title">Family member’s name</h3>
           <p class="card__note">Jaggery making</p>
@@ -256,42 +272,140 @@
   </div>
 </section>
 
-</div><div id="shopify-section-credentials" class="shopify-section"><section class="section credentials">
-  <div class="wrap credentials__inner"><div>
-        <h2>Certifications</h2>
-        <ul>
-<li >
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 14h68v50H62M34 64H14z"/><circle cx="48" cy="60" r="13"/><path d="M40 71l-4 19 12-7 12 7-4-19M42 60l4 4 8-8M28 28h40M34 38h28"/></svg>
-<div>
-    <h3>Certificate name</h3>
-    <p>Issued by, certificate number and the date it is valid until.</p></div>
-</li>
+</div><div id="shopify-section-certificates" class="shopify-section"><section class="section section--tint certificates" data-carousel>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Certifications</h2>
+      
+<div class="carousel__arrows" data-carousel-arrows hidden>
+  <button type="button" data-carousel-prev aria-label="Previous certificates"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+</button>
+  <button type="button" data-carousel-next aria-label="More certificates"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+</div>
 
-<li >
+    </div>
+    <ul class="carousel" data-carousel-track tabindex="0" aria-label="Certifications"><li >
+          <button class="certificate" type="button" data-open="certificate-c1">
 <svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 14h68v50H62M34 64H14z"/><circle cx="48" cy="60" r="13"/><path d="M40 71l-4 19 12-7 12 7-4-19M42 60l4 4 8-8M28 28h40M34 38h28"/></svg>
-<div>
-    <h3>Food licence</h3>
-    <p>FSSAI licence number.</p></div>
-</li>
-</ul>
-      </div><div>
-        <h2>Achievements</h2>
-        <ul>
-<li >
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M30 12h36v24c0 12-7 20-18 20s-18-8-18-20zM30 18H14c0 14 6 22 18 24M66 18h16c0 14-6 22-18 24M48 56v16M34 84h28M38 72h20v12H38z"/></svg>
-<div>
-    <h3>Award or milestone</h3>
-    <p>Who gave it, and the year.</p></div>
-</li>
+<b>Food licence</b>
+            <span class="certificate__text">FSSAI licence number.</span>
+            <span class="link">See the certificate</span>
+          </button>
+        </li><li >
+          <button class="certificate" type="button" data-open="certificate-c2">
+<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 14h68v50H62M34 64H14z"/><circle cx="48" cy="60" r="13"/><path d="M40 71l-4 19 12-7 12 7-4-19M42 60l4 4 8-8M28 28h40M34 38h28"/></svg>
+<b>Certificate name</b>
+            <span class="certificate__text">Issued by, certificate number and the date it is valid until.</span>
+            <span class="link">See the certificate</span>
+          </button>
+        </li><li >
+          <button class="certificate" type="button" data-open="certificate-c3">
+<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 14h68v50H62M34 64H14z"/><circle cx="48" cy="60" r="13"/><path d="M40 71l-4 19 12-7 12 7-4-19M42 60l4 4 8-8M28 28h40M34 38h28"/></svg>
+<b>Certificate name</b>
+            <span class="certificate__text">Issued by, certificate number and the date it is valid until.</span>
+            <span class="link">See the certificate</span>
+          </button>
+        </li><li >
+          <button class="certificate" type="button" data-open="certificate-c4">
+<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 14h68v50H62M34 64H14z"/><circle cx="48" cy="60" r="13"/><path d="M40 71l-4 19 12-7 12 7-4-19M42 60l4 4 8-8M28 28h40M34 38h28"/></svg>
+<b>Certificate name</b>
+            <span class="certificate__text">Issued by, certificate number and the date it is valid until.</span>
+            <span class="link">See the certificate</span>
+          </button>
+        </li><li >
+          <button class="certificate" type="button" data-open="certificate-c5">
+<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 14h68v50H62M34 64H14z"/><circle cx="48" cy="60" r="13"/><path d="M40 71l-4 19 12-7 12 7-4-19M42 60l4 4 8-8M28 28h40M34 38h28"/></svg>
+<b>Certificate name</b>
+            <span class="certificate__text">Issued by, certificate number and the date it is valid until.</span>
+            <span class="link">See the certificate</span>
+          </button>
+        </li><li >
+          <button class="certificate" type="button" data-open="certificate-c6">
+<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 14h68v50H62M34 64H14z"/><circle cx="48" cy="60" r="13"/><path d="M40 71l-4 19 12-7 12 7-4-19M42 60l4 4 8-8M28 28h40M34 38h28"/></svg>
+<b>Certificate name</b>
+            <span class="certificate__text">Issued by, certificate number and the date it is valid until.</span>
+            <span class="link">See the certificate</span>
+          </button>
+        </li></ul>
+  </div><dialog class="modal modal--wide" id="certificate-c1" aria-label="Food licence">
+      <div class="drawer__head">
+        <p class="drawer__title">Food licence</p>
+        <button class="icon-button" type="button" data-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+</button>
+      </div>
+      <div class="certificate__full"><img src="assets/placeholder-certificate.svg" width="840" height="594" loading="lazy" alt="Sample certificate. The real one goes here."></div>
+    </dialog><dialog class="modal modal--wide" id="certificate-c2" aria-label="Certificate name">
+      <div class="drawer__head">
+        <p class="drawer__title">Certificate name</p>
+        <button class="icon-button" type="button" data-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+</button>
+      </div>
+      <div class="certificate__full"><img src="assets/placeholder-certificate.svg" width="840" height="594" loading="lazy" alt="Sample certificate. The real one goes here."></div>
+    </dialog><dialog class="modal modal--wide" id="certificate-c3" aria-label="Certificate name">
+      <div class="drawer__head">
+        <p class="drawer__title">Certificate name</p>
+        <button class="icon-button" type="button" data-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+</button>
+      </div>
+      <div class="certificate__full"><img src="assets/placeholder-certificate.svg" width="840" height="594" loading="lazy" alt="Sample certificate. The real one goes here."></div>
+    </dialog><dialog class="modal modal--wide" id="certificate-c4" aria-label="Certificate name">
+      <div class="drawer__head">
+        <p class="drawer__title">Certificate name</p>
+        <button class="icon-button" type="button" data-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+</button>
+      </div>
+      <div class="certificate__full"><img src="assets/placeholder-certificate.svg" width="840" height="594" loading="lazy" alt="Sample certificate. The real one goes here."></div>
+    </dialog><dialog class="modal modal--wide" id="certificate-c5" aria-label="Certificate name">
+      <div class="drawer__head">
+        <p class="drawer__title">Certificate name</p>
+        <button class="icon-button" type="button" data-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+</button>
+      </div>
+      <div class="certificate__full"><img src="assets/placeholder-certificate.svg" width="840" height="594" loading="lazy" alt="Sample certificate. The real one goes here."></div>
+    </dialog><dialog class="modal modal--wide" id="certificate-c6" aria-label="Certificate name">
+      <div class="drawer__head">
+        <p class="drawer__title">Certificate name</p>
+        <button class="icon-button" type="button" data-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+</button>
+      </div>
+      <div class="certificate__full"><img src="assets/placeholder-certificate.svg" width="840" height="594" loading="lazy" alt="Sample certificate. The real one goes here."></div>
+    </dialog></section>
 
-<li >
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M30 12h36v24c0 12-7 20-18 20s-18-8-18-20zM30 18H14c0 14 6 22 18 24M66 18h16c0 14-6 22-18 24M48 56v16M34 84h28M38 72h20v12H38z"/></svg>
-<div>
-    <h3>Award or milestone</h3>
-    <p>Who gave it, and the year.</p></div>
-</li>
-</ul>
-      </div></div>
+
+</div><div id="shopify-section-achievements" class="shopify-section"><section class="section achievements" data-carousel>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Achievements</h2>
+      
+<div class="carousel__arrows" data-carousel-arrows hidden>
+  <button type="button" data-carousel-prev aria-label="Previous achievements"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+</button>
+  <button type="button" data-carousel-next aria-label="More achievements"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+</div>
+
+    </div>
+    <ul class="carousel" data-carousel-track tabindex="0" aria-label="Achievements"><li >
+          <figure class="achievement"><img src="assets/placeholder-achievement-1.svg" width="320" height="320" loading="lazy" alt=""><figcaption><b>Award or milestone</b><span>Who gave it, and the year</span></figcaption>
+          </figure>
+        </li><li >
+          <figure class="achievement"><img src="assets/placeholder-achievement-2.svg" width="320" height="320" loading="lazy" alt=""><figcaption><b>Award or milestone</b><span>Who gave it, and the year</span></figcaption>
+          </figure>
+        </li><li >
+          <figure class="achievement"><img src="assets/placeholder-achievement-3.svg" width="320" height="320" loading="lazy" alt=""><figcaption><b>Award or milestone</b><span>Who gave it, and the year</span></figcaption>
+          </figure>
+        </li><li >
+          <figure class="achievement"><img src="assets/placeholder-achievement-4.svg" width="320" height="320" loading="lazy" alt=""><figcaption><b>Award or milestone</b><span>Who gave it, and the year</span></figcaption>
+          </figure>
+        </li><li >
+          <figure class="achievement"><img src="assets/placeholder-achievement-1.svg" width="320" height="320" loading="lazy" alt=""><figcaption><b>Award or milestone</b><span>Who gave it, and the year</span></figcaption>
+          </figure>
+        </li><li >
+          <figure class="achievement"><img src="assets/placeholder-achievement-2.svg" width="320" height="320" loading="lazy" alt=""><figcaption><b>Award or milestone</b><span>Who gave it, and the year</span></figcaption>
+          </figure>
+        </li></ul>
+  </div>
 </section>
 
 
@@ -318,7 +432,8 @@
 </section>
 
 
-</div></main>
+</div>
+    </main>
     <div id="shopify-section-footer" class="shopify-section"><footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -333,7 +448,7 @@
       </nav>
       <nav aria-label="Store information">
         <h2>Information</h2>
-        <ul><li><a href="about.html" aria-current="page">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul>
+        <ul><li><a href="gifting.html">Gifting</a></li><li><a href="about.html" aria-current="page">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul>
       </nav><div class="footer__news">
           <h2>Hear when new products arrive</h2><form method="post" id="footer-newsletter" data-preview-form><input type="hidden" name="contact[tags]" value="newsletter">
               <label for="newsletter-email">Email</label>

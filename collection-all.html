@@ -2,11 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#224832">
     <link rel="icon" type="image/png" href="assets/favicon.png"><title>
   All jaggery | Kushal Mangal Organic Farms</title>
+<meta name="robots" content="noindex">
 
 <meta property="og:site_name" content="Kushal Mangal Organic Farms">
 <meta property="og:url" content="">
@@ -94,12 +94,12 @@
       --font-body: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
     
     --green: #224832;
-    --beige: #EADDC6;
     --brown: #7A4E2E;
+    --earth: #7A4E2E;
     --gold: #C69A4B;
     --leaf: #7B8F54;
     --terracotta: #B66A4A;
-    --bg: #F8F5EB;
+    --bg: #EADDC6;
     --logo-width: 170px;
     --ink: #1E3226;
     --cream: #F8F5EB;
@@ -107,6 +107,12 @@
     --dark-bg: #14211A;
     --dark-ink: #F1EBDC;
   }
+  
+    .cane__top { background-image: url('assets/cane-top-olive.svg'); }
+    .cane__stem { background-image: url('assets/cane-olive.svg'); }
+    [data-theme='dark'] .cane__top { background-image: url('assets/cane-top-beige.svg'); }
+    [data-theme='dark'] .cane__stem { background-image: url('assets/cane-beige.svg'); }
+  
 </style>
 
     <link rel="stylesheet" href="assets/theme.css">
@@ -154,7 +160,7 @@
           </div>
         </li>
       </ul>
-      <ul class="nav__pages"><li><a href="about.html">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul class="nav__pages"><li><a href="gifting.html">Gifting</a></li><li><a href="about.html">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul>
     </nav>
 
     <div class="header__actions"><button class="icon-button header__scheme" type="button" data-scheme-toggle data-follow-device aria-pressed="false" aria-label="Dark mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>
@@ -178,7 +184,7 @@
     <ul class="drawer__types"><li><a href="collection-plain-jaggery-cubes.html">Plain Jaggery Cubes</a></li><li><a href="collection-flavoured-jaggery-cubes.html">Flavoured Jaggery Cubes</a></li><li><a href="collection-plain-jaggery-powder.html">Plain Jaggery Powder</a></li><li><a href="collection-flavoured-jaggery-powder.html">Flavoured Jaggery Powder</a></li><li><a href="collection-liquid-jaggery.html">Liquid Jaggery</a></li><li><a href="collection-jaggery-bars.html">Jaggery Bars</a></li></ul>
     <p class="drawer__label">More from the farm</p>
     <ul class="drawer__types"><li><span class="future"><span>A2 Ghee</span><small>Coming soon</small></span></li><li><span class="future"><span>Pulses</span><small>Coming soon</small></span></li><li><span class="future"><span>Grains & Cereals</span><small>Coming soon</small></span></li></ul>
-    <ul class="drawer__pages"><li><a href="about.html">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul><button class="scheme-switch" type="button" data-scheme-toggle aria-pressed="false">Dark mode<span aria-hidden="true"></span></button></div>
+    <ul class="drawer__pages"><li><a href="gifting.html">Gifting</a></li><li><a href="about.html">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul><button class="scheme-switch" type="button" data-scheme-toggle aria-pressed="false">Dark mode<span aria-hidden="true"></span></button></div>
 </dialog>
 
 <dialog class="search-dialog" id="search-dialog" aria-label="Search">
@@ -211,8 +217,7 @@
         <label for="sort-by">Sort by</label><select class="field" id="sort-by" name="sort_by" data-auto-submit><option value="manual" selected>Featured</option><option value="price-ascending">Price, low to high</option><option value="price-descending">Price, high to low</option><option value="title-ascending">Alphabetically, A-Z</option></select>
         <noscript><button class="button button--small" type="submit">Sort</button></noscript>
       </form>
-    </div><ul class="grid grid--five"><li>
-<article class="card">
+    </div><ul class="grid grid--five"><li><article class="card">
   <a class="card__media" href="product-plain-jaggery-cubes.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-cubes.jpg" width="800" height="800" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-plain-jaggery-cubes.html">Plain Jaggery Cubes</a></h3>
@@ -221,8 +226,16 @@
 </span>
 <a class="button button--small button--outline" href="product-plain-jaggery-cubes.html">Choose<span class="visually-hidden"> options for Plain Jaggery Cubes</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
+  <a class="card__media" href="product-laung-jaggery-cubes.html" tabindex="-1" aria-hidden="true"><span class="pack">
+    <img src="assets/photo-pack-laung.jpg" width="800" height="800" alt="" loading="lazy"></span></a>
+  <h3 class="card__title"><a href="product-laung-jaggery-cubes.html">Laung Jaggery Cubes</a></h3>
+  <div class="card__buy">
+    <span class="price"><span>From ₹180</span>
+</span>
+<a class="button button--small button--outline" href="product-laung-jaggery-cubes.html">Choose<span class="visually-hidden"> options for Laung Jaggery Cubes</span></a></div>
+</article>
+</li><li><article class="card">
   <a class="card__media" href="product-cardamom-jaggery-cubes.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-cubes.jpg" width="800" height="800" alt="" loading="lazy"><img class="pack__flavour" src="assets/photo-flavour-cardamom.jpg" width="200" height="200" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-cardamom-jaggery-cubes.html">Cardamom Jaggery Cubes</a></h3>
@@ -231,8 +244,7 @@
 </span>
 <a class="button button--small button--outline" href="product-cardamom-jaggery-cubes.html">Choose<span class="visually-hidden"> options for Cardamom Jaggery Cubes</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
   <a class="card__media" href="product-ginger-jaggery-cubes.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-cubes.jpg" width="800" height="800" alt="" loading="lazy"><img class="pack__flavour" src="assets/photo-flavour-ginger.jpg" width="200" height="200" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-ginger-jaggery-cubes.html">Ginger Jaggery Cubes</a></h3>
@@ -241,8 +253,7 @@
 </span>
 <a class="button button--small button--outline" href="product-ginger-jaggery-cubes.html">Choose<span class="visually-hidden"> options for Ginger Jaggery Cubes</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
   <a class="card__media" href="product-saffron-jaggery-cubes.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-cubes.jpg" width="800" height="800" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-saffron-jaggery-cubes.html">Saffron Jaggery Cubes</a></h3>
@@ -251,8 +262,7 @@
 </span>
 <a class="button button--small button--outline" href="product-saffron-jaggery-cubes.html">Choose<span class="visually-hidden"> options for Saffron Jaggery Cubes</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
   <a class="card__media" href="product-fennel-jaggery-cubes.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-cubes.jpg" width="800" height="800" alt="" loading="lazy"><img class="pack__flavour" src="assets/photo-flavour-fennel.jpg" width="200" height="200" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-fennel-jaggery-cubes.html">Fennel Jaggery Cubes</a></h3>
@@ -261,8 +271,7 @@
 </span>
 <a class="button button--small button--outline" href="product-fennel-jaggery-cubes.html">Choose<span class="visually-hidden"> options for Fennel Jaggery Cubes</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
   <a class="card__media" href="product-turmeric-black-pepper-jaggery-cubes.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-cubes.jpg" width="800" height="800" alt="" loading="lazy"><img class="pack__flavour" src="assets/photo-flavour-pepper.jpg" width="200" height="200" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-turmeric-black-pepper-jaggery-cubes.html">Turmeric & Black Pepper Jaggery Cubes</a></h3>
@@ -271,8 +280,7 @@
 </span>
 <a class="button button--small button--outline" href="product-turmeric-black-pepper-jaggery-cubes.html">Choose<span class="visually-hidden"> options for Turmeric & Black Pepper Jaggery Cubes</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
   <a class="card__media" href="product-plain-jaggery-powder.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-powder.jpg" width="800" height="800" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-plain-jaggery-powder.html">Plain Jaggery Powder</a></h3>
@@ -281,8 +289,7 @@
 </span>
 <a class="button button--small button--outline" href="product-plain-jaggery-powder.html">Choose<span class="visually-hidden"> options for Plain Jaggery Powder</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
   <a class="card__media" href="product-cardamom-jaggery-powder.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-powder.jpg" width="800" height="800" alt="" loading="lazy"><img class="pack__flavour" src="assets/photo-flavour-cardamom.jpg" width="200" height="200" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-cardamom-jaggery-powder.html">Cardamom Jaggery Powder</a></h3>
@@ -291,8 +298,7 @@
 </span>
 <a class="button button--small button--outline" href="product-cardamom-jaggery-powder.html">Choose<span class="visually-hidden"> options for Cardamom Jaggery Powder</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
   <a class="card__media" href="product-ginger-jaggery-powder.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-powder.jpg" width="800" height="800" alt="" loading="lazy"><img class="pack__flavour" src="assets/photo-flavour-ginger.jpg" width="200" height="200" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-ginger-jaggery-powder.html">Ginger Jaggery Powder</a></h3>
@@ -301,8 +307,7 @@
 </span>
 <a class="button button--small button--outline" href="product-ginger-jaggery-powder.html">Choose<span class="visually-hidden"> options for Ginger Jaggery Powder</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
   <a class="card__media" href="product-cinnamon-jaggery-powder.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-powder.jpg" width="800" height="800" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-cinnamon-jaggery-powder.html">Cinnamon Jaggery Powder</a></h3>
@@ -311,8 +316,7 @@
 </span>
 <a class="button button--small button--outline" href="product-cinnamon-jaggery-powder.html">Choose<span class="visually-hidden"> options for Cinnamon Jaggery Powder</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
   <a class="card__media" href="product-chai-masala-jaggery-powder.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-powder.jpg" width="800" height="800" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-chai-masala-jaggery-powder.html">Chai Masala Jaggery Powder</a></h3>
@@ -321,8 +325,7 @@
 </span>
 <a class="button button--small button--outline" href="product-chai-masala-jaggery-powder.html">Choose<span class="visually-hidden"> options for Chai Masala Jaggery Powder</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
   <a class="card__media" href="product-liquid-jaggery.html" tabindex="-1" aria-hidden="true"><svg class="art" viewBox="0 0 400 400" style="--j1:#E2B567;--j2:#C69A4B;--j3:#9A6A2A;--f:#5E7440" aria-hidden="true" focusable="false"><ellipse cx="200" cy="350" rx="96" ry="15" fill="#7A4E2E" opacity=".22"/>
       <path d="M172 92h56v44q0 14 24 30 18 12 18 36v124q0 20-20 20H150q-20 0-20-20V202q0-24 18-36 24-16 24-30z" fill="#fff" opacity=".85"/>
       <path d="M180 126h40v12q0 18 26 36 14 10 14 28v118q0 16-14 16h-92q-14 0-14-16V202q0-18 14-28 26-18 26-36z" fill="var(--j2)"/><path d="M220 126v12q0 18 26 36 14 10 14 28v118q0 16-14 16h-30q14-90 2-150-6-24-6-52z" fill="var(--j3)"/>
@@ -336,8 +339,7 @@
 </span>
 <a class="button button--small button--outline" href="product-liquid-jaggery.html">Choose<span class="visually-hidden"> options for Liquid Jaggery</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
   <a class="card__media" href="product-plain-jaggery-bar.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-bars.jpg" width="800" height="800" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-plain-jaggery-bar.html">Plain Jaggery Bar</a></h3>
@@ -346,8 +348,7 @@
 </span>
 <a class="button button--small button--outline" href="product-plain-jaggery-bar.html">Choose<span class="visually-hidden"> options for Plain Jaggery Bar</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
   <a class="card__media" href="product-peanut-jaggery-bar.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-bars.jpg" width="800" height="800" alt="" loading="lazy"><img class="pack__flavour" src="assets/photo-flavour-peanut.jpg" width="200" height="200" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-peanut-jaggery-bar.html">Peanut Jaggery Bar</a></h3>
@@ -356,8 +357,7 @@
 </span>
 <a class="button button--small button--outline" href="product-peanut-jaggery-bar.html">Choose<span class="visually-hidden"> options for Peanut Jaggery Bar</span></a></div>
 </article>
-</li><li>
-<article class="card">
+</li><li><article class="card">
   <a class="card__media" href="product-sesame-jaggery-bar.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-bars.jpg" width="800" height="800" alt="" loading="lazy"><img class="pack__flavour" src="assets/photo-flavour-sesame.jpg" width="200" height="200" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-sesame-jaggery-bar.html">Sesame Jaggery Bar</a></h3>
@@ -368,7 +368,8 @@
 </article>
 </li></ul></div>
 
-</div></main>
+</div>
+    </main>
     <div id="shopify-section-footer" class="shopify-section"><footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -383,7 +384,7 @@
       </nav>
       <nav aria-label="Store information">
         <h2>Information</h2>
-        <ul><li><a href="about.html">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul>
+        <ul><li><a href="gifting.html">Gifting</a></li><li><a href="about.html">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul>
       </nav><div class="footer__news">
           <h2>Hear when new products arrive</h2><form method="post" id="footer-newsletter" data-preview-form><input type="hidden" name="contact[tags]" value="newsletter">
               <label for="newsletter-email">Email</label>

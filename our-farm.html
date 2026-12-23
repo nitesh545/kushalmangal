@@ -2,11 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#224832">
     <link rel="icon" type="image/png" href="assets/favicon.png"><title>
   Our Farm | Kushal Mangal Organic Farms</title>
+<meta name="robots" content="noindex">
 
 <meta property="og:site_name" content="Kushal Mangal Organic Farms">
 <meta property="og:url" content="">
@@ -94,12 +94,12 @@
       --font-body: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
     
     --green: #224832;
-    --beige: #EADDC6;
     --brown: #7A4E2E;
+    --earth: #7A4E2E;
     --gold: #C69A4B;
     --leaf: #7B8F54;
     --terracotta: #B66A4A;
-    --bg: #F8F5EB;
+    --bg: #EADDC6;
     --logo-width: 170px;
     --ink: #1E3226;
     --cream: #F8F5EB;
@@ -107,6 +107,12 @@
     --dark-bg: #14211A;
     --dark-ink: #F1EBDC;
   }
+  
+    .cane__top { background-image: url('assets/cane-top-olive.svg'); }
+    .cane__stem { background-image: url('assets/cane-olive.svg'); }
+    [data-theme='dark'] .cane__top { background-image: url('assets/cane-top-beige.svg'); }
+    [data-theme='dark'] .cane__stem { background-image: url('assets/cane-beige.svg'); }
+  
 </style>
 
     <link rel="stylesheet" href="assets/theme.css">
@@ -154,7 +160,7 @@
           </div>
         </li>
       </ul>
-      <ul class="nav__pages"><li><a href="about.html">About</a></li><li><a href="our-farm.html" aria-current="page">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul class="nav__pages"><li><a href="gifting.html">Gifting</a></li><li><a href="about.html">About</a></li><li><a href="our-farm.html" aria-current="page">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul>
     </nav>
 
     <div class="header__actions"><button class="icon-button header__scheme" type="button" data-scheme-toggle data-follow-device aria-pressed="false" aria-label="Dark mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>
@@ -178,7 +184,7 @@
     <ul class="drawer__types"><li><a href="collection-plain-jaggery-cubes.html">Plain Jaggery Cubes</a></li><li><a href="collection-flavoured-jaggery-cubes.html">Flavoured Jaggery Cubes</a></li><li><a href="collection-plain-jaggery-powder.html">Plain Jaggery Powder</a></li><li><a href="collection-flavoured-jaggery-powder.html">Flavoured Jaggery Powder</a></li><li><a href="collection-liquid-jaggery.html">Liquid Jaggery</a></li><li><a href="collection-jaggery-bars.html">Jaggery Bars</a></li></ul>
     <p class="drawer__label">More from the farm</p>
     <ul class="drawer__types"><li><span class="future"><span>A2 Ghee</span><small>Coming soon</small></span></li><li><span class="future"><span>Pulses</span><small>Coming soon</small></span></li><li><span class="future"><span>Grains & Cereals</span><small>Coming soon</small></span></li></ul>
-    <ul class="drawer__pages"><li><a href="about.html">About</a></li><li><a href="our-farm.html" aria-current="page">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul><button class="scheme-switch" type="button" data-scheme-toggle aria-pressed="false">Dark mode<span aria-hidden="true"></span></button></div>
+    <ul class="drawer__pages"><li><a href="gifting.html">Gifting</a></li><li><a href="about.html">About</a></li><li><a href="our-farm.html" aria-current="page">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul><button class="scheme-switch" type="button" data-scheme-toggle aria-pressed="false">Dark mode<span aria-hidden="true"></span></button></div>
 </dialog>
 
 <dialog class="search-dialog" id="search-dialog" aria-label="Search">
@@ -208,29 +214,39 @@
     <div class="rte"><p>Placeholder for a short description of the farm. Say where it is, what grows there and how the land is looked after.</p></div>
   </div>
   <ul class="farm-gallery"><li >
-        <figure><div class="photo-slot">
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 58c18-10 34-12 50-8 14-5 26-5 38 0M4 86c14-16 26-24 44-32M26 88c8-14 16-24 28-34M50 88c3-12 6-22 10-35M74 88c-1-12-3-22-7-36M34 48V32l14-10 16 10v16M42 48V38h8v10M30 34l18-14 20 14M80 46V34M80 34c-8-2-8-14 0-16 8 2 8 14 0 16z"/></svg>
-</div><figcaption>The fields</figcaption>
+        <figure><div class="scene">
+  <img src="assets/placeholder-scene-fields.svg" width="800" height="600" loading="lazy" alt="">
+  <span>Sample</span>
+</div>
+<figcaption>The fields</figcaption>
         </figure>
       </li><li >
-        <figure><div class="photo-slot">
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 58c18-10 34-12 50-8 14-5 26-5 38 0M4 86c14-16 26-24 44-32M26 88c8-14 16-24 28-34M50 88c3-12 6-22 10-35M74 88c-1-12-3-22-7-36M34 48V32l14-10 16 10v16M42 48V38h8v10M30 34l18-14 20 14M80 46V34M80 34c-8-2-8-14 0-16 8 2 8 14 0 16z"/></svg>
-</div><figcaption>The crops</figcaption>
+        <figure><div class="scene">
+  <img src="assets/placeholder-scene-crops.svg" width="800" height="600" loading="lazy" alt="">
+  <span>Sample</span>
+</div>
+<figcaption>The crops</figcaption>
         </figure>
       </li><li >
-        <figure><div class="photo-slot">
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 58c18-10 34-12 50-8 14-5 26-5 38 0M4 86c14-16 26-24 44-32M26 88c8-14 16-24 28-34M50 88c3-12 6-22 10-35M74 88c-1-12-3-22-7-36M34 48V32l14-10 16 10v16M42 48V38h8v10M30 34l18-14 20 14M80 46V34M80 34c-8-2-8-14 0-16 8 2 8 14 0 16z"/></svg>
-</div><figcaption>The cows</figcaption>
+        <figure><div class="scene">
+  <img src="assets/placeholder-scene-cows.svg" width="800" height="600" loading="lazy" alt="">
+  <span>Sample</span>
+</div>
+<figcaption>The cows</figcaption>
         </figure>
       </li><li >
-        <figure><div class="photo-slot">
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 58c18-10 34-12 50-8 14-5 26-5 38 0M4 86c14-16 26-24 44-32M26 88c8-14 16-24 28-34M50 88c3-12 6-22 10-35M74 88c-1-12-3-22-7-36M34 48V32l14-10 16 10v16M42 48V38h8v10M30 34l18-14 20 14M80 46V34M80 34c-8-2-8-14 0-16 8 2 8 14 0 16z"/></svg>
-</div><figcaption>Where we make jaggery</figcaption>
+        <figure><div class="scene">
+  <img src="assets/placeholder-scene-shed.svg" width="800" height="600" loading="lazy" alt="">
+  <span>Sample</span>
+</div>
+<figcaption>Where we make jaggery</figcaption>
         </figure>
       </li><li >
-        <figure><div class="photo-slot">
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 58c18-10 34-12 50-8 14-5 26-5 38 0M4 86c14-16 26-24 44-32M26 88c8-14 16-24 28-34M50 88c3-12 6-22 10-35M74 88c-1-12-3-22-7-36M34 48V32l14-10 16 10v16M42 48V38h8v10M30 34l18-14 20 14M80 46V34M80 34c-8-2-8-14 0-16 8 2 8 14 0 16z"/></svg>
-</div><figcaption>The people</figcaption>
+        <figure><div class="scene">
+  <img src="assets/placeholder-scene-people.svg" width="800" height="600" loading="lazy" alt="">
+  <span>Sample</span>
+</div>
+<figcaption>The people</figcaption>
         </figure>
       </li></ul>
 </div>
@@ -289,29 +305,36 @@
       <h2>Watch and follow the farm</h2><ul class="social-links"><li><a class="button button--small button--outline" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a class="button button--small button--outline" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li></ul>
     </div>
     <ul class="videos"><li >
-          <div class="video-link"><div class="photo-slot">
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M32 88V34M40 88V34M32 50h8M32 66h8M58 88V44M66 88V44M58 58h8M58 74h8"/><path d="M36 34C30 20 20 16 8 20c12 2 20 8 28 14zM36 34c-2-14 2-22 10-28 2 12-2 20-10 28zM36 34c8-8 16-8 24-2-10-1-16 0-24 2zM62 44c-1-12 3-18 9-22 2 10-2 16-9 22zM62 44c8-7 16-6 26 2-10-2-18-3-26-2z"/><path d="M14 88h72"/></svg>
-<p>Video goes here</p></div></div>
+          <div class="video-link"><div class="scene">
+  <img src="assets/placeholder-scene-press.svg" width="800" height="600" loading="lazy" alt="">
+  <span>Sample video</span>
+</div>
+</div>
 
-          <p>Video from the farm</p>
+          <p>Pressing the cane</p>
         </li><li >
-          <div class="video-link"><div class="photo-slot">
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M32 88V34M40 88V34M32 50h8M32 66h8M58 88V44M66 88V44M58 58h8M58 74h8"/><path d="M36 34C30 20 20 16 8 20c12 2 20 8 28 14zM36 34c-2-14 2-22 10-28 2 12-2 20-10 28zM36 34c8-8 16-8 24-2-10-1-16 0-24 2zM62 44c-1-12 3-18 9-22 2 10-2 16-9 22zM62 44c8-7 16-6 26 2-10-2-18-3-26-2z"/><path d="M14 88h72"/></svg>
-<p>Video goes here</p></div></div>
+          <div class="video-link"><div class="scene">
+  <img src="assets/placeholder-scene-shed.svg" width="800" height="600" loading="lazy" alt="">
+  <span>Sample video</span>
+</div>
+</div>
 
-          <p>Video from the farm</p>
+          <p>Cooking the juice</p>
         </li><li >
-          <div class="video-link"><div class="photo-slot">
-<svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M32 88V34M40 88V34M32 50h8M32 66h8M58 88V44M66 88V44M58 58h8M58 74h8"/><path d="M36 34C30 20 20 16 8 20c12 2 20 8 28 14zM36 34c-2-14 2-22 10-28 2 12-2 20-10 28zM36 34c8-8 16-8 24-2-10-1-16 0-24 2zM62 44c-1-12 3-18 9-22 2 10-2 16-9 22zM62 44c8-7 16-6 26 2-10-2-18-3-26-2z"/><path d="M14 88h72"/></svg>
-<p>Video goes here</p></div></div>
+          <div class="video-link"><div class="scene">
+  <img src="assets/placeholder-scene-pour.svg" width="800" height="600" loading="lazy" alt="">
+  <span>Sample video</span>
+</div>
+</div>
 
-          <p>Video from the farm</p>
+          <p>Filling the moulds</p>
         </li></ul>
   </div>
 </section>
 
 
-</div></main>
+</div>
+    </main>
     <div id="shopify-section-footer" class="shopify-section"><footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -326,7 +349,7 @@
       </nav>
       <nav aria-label="Store information">
         <h2>Information</h2>
-        <ul><li><a href="about.html">About</a></li><li><a href="our-farm.html" aria-current="page">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul>
+        <ul><li><a href="gifting.html">Gifting</a></li><li><a href="about.html">About</a></li><li><a href="our-farm.html" aria-current="page">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul>
       </nav><div class="footer__news">
           <h2>Hear when new products arrive</h2><form method="post" id="footer-newsletter" data-preview-form><input type="hidden" name="contact[tags]" value="newsletter">
               <label for="newsletter-email">Email</label>
