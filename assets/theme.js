@@ -187,13 +187,32 @@
     setTimeout(() => el.classList.remove('is-pressed'), 450);
   }, { passive: true });
 
-  /* ---------- Sugarcane: starts just below the hero ---------- */
-  function placeCane() {
-    const cane = $('[data-cane]');
-    const hero = $('.hero');
-    if (cane && hero) cane.style.setProperty('--cane-start', `${hero.offsetHeight + 24}px`);
-  }
-  if ($('[data-cane]') && $('.hero')) new ResizeObserver(placeCane).observe($('.hero'));
+  /* ---------- Jaggery-making film: plays while it is on screen, and the steps follow it ---------- */
+  $$('[data-making]').forEach((film) => {
+    const video = $('[data-making-video]', film);
+    const toggle = $('[data-making-toggle]', film);
+    const steps = $$('[data-making-step]', film);
+    if (!video) return;
+    let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const play = () => { if (video.dataset.src) { video.src = video.dataset.src; delete video.dataset.src; } video.muted = true; video.play().catch(() => {}); };
+    const show = () => {
+      const now = steps.filter((step) => Number(step.dataset.makingStep) <= video.currentTime + 0.05).pop();
+      steps.forEach((step) => { if (step === now) step.setAttribute('aria-current', 'step'); else step.removeAttribute('aria-current'); });
+    };
+    ['play', 'pause'].forEach((name) => video.addEventListener(name, () => {
+      film.classList.toggle('is-playing', !video.paused);
+      toggle.setAttribute('aria-label', video.paused ? 'Play the film' : 'Pause the film');
+    }));
+    video.addEventListener('timeupdate', show);
+    toggle.addEventListener('click', () => { stopped = !video.paused; if (stopped) video.pause(); else play(); });
+    steps.forEach((step) => step.addEventListener('click', () => {
+      const go = () => { video.currentTime = Number(step.dataset.makingStep) + 0.3; show(); };
+      stopped = false;
+      play();
+      if (video.readyState) go(); else video.addEventListener('loadedmetadata', go, { once: true });
+    }));
+    new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) video.pause(); else if (!stopped) play(); }, { threshold: 0.25 }).observe(video);
+  });
 
   /* ---------- Certificates and achievements ---------- */
   function setUpCarousel(root) {
@@ -783,6 +802,16 @@
 
     show(0);
   }
+
+  // Over the hero the reel is see-through so the products show. Pointing at it reveals it (theme.css);
+  // the button does the same for touch and keyboards, and a tap elsewhere lets it fade again.
+  $$('[data-reveal]').forEach((box) => {
+    const button = $('[data-reveal-button]', box);
+    const open = (value) => box.classList.toggle('is-open', value);
+    button.addEventListener('click', () => { open(true); $('[data-reel-play]', box).focus({ preventScroll: true }); });
+    document.addEventListener('pointerdown', (event) => { if (!box.contains(event.target)) open(false); });
+    box.addEventListener('keydown', (event) => { if (event.key === 'Escape') { open(false); document.activeElement.blur(); } });
+  });
 
   const setUpAllReels = (root = document) => $$('[data-reels]', root).forEach(setUpReels);
   setUpAllReels();

@@ -94,13 +94,13 @@
       --font-body: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
     
     --green: #224832;
-    --brown: #7A4E2E;
-    --earth: #7A4E2E;
+    --brown: #53321F;
+    --earth: #53321F;
     --gold: #C69A4B;
     --leaf: #7B8F54;
     --terracotta: #B66A4A;
     --bg: #EADDC6;
-    --logo-width: 170px;
+    --logo-width: 210px;
     --ink: #1E3226;
     --cream: #F8F5EB;
     --sand: #EADDC6;
@@ -108,18 +108,16 @@
     --dark-ink: #F1EBDC;
   }
   
-    @media (max-width: 759px) {
-      main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-olive.svg?v=e40f7356'); }
-      [data-theme='dark'] main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-beige.svg?v=831a8044'); }
-    }
-    .cane__top { background-image: url('assets/cane-top-olive.svg?v=f63e53b8'); }
-    .cane__stem { background-image: url('assets/cane-olive.svg?v=ddcf83f4'); }
-    [data-theme='dark'] .cane__top { background-image: url('assets/cane-top-beige.svg?v=006c1499'); }
-    [data-theme='dark'] .cane__stem { background-image: url('assets/cane-beige.svg?v=ad895acd'); }
+    :root body { --veil: color-mix(in srgb, var(--bg) 50%, transparent); background-image: linear-gradient(var(--veil), var(--veil)), url('assets/texture-beige.webp?v=2a4a900a'); background-blend-mode: normal, soft-light; }
+    :root .header::before { --veil: color-mix(in srgb, var(--bg) 50%, transparent); background-color: var(--bg); background-image: linear-gradient(var(--veil), var(--veil)), url('assets/texture-beige.webp?v=2a4a900a'); background-blend-mode: normal, soft-light; }
+    :root :is(.section--earth, .ribbon, .gift-hero) { --veil: color-mix(in srgb, var(--earth) 50%, transparent); background-image: linear-gradient(var(--veil), var(--veil)), url('assets/texture-walnut.webp?v=2d3042ed'); background-blend-mode: normal, soft-light; }
+    :root :is(.footer, .process, .hero) { --veil: color-mix(in srgb, var(--green-dark) 50%, transparent); background-image: linear-gradient(var(--veil), var(--veil)), url('assets/texture-green.webp?v=deb7e904'); background-blend-mode: normal, soft-light; }
+    :root .process { --veil: color-mix(in srgb, var(--green) 50%, transparent); }
+    .making__stage::after { content: ''; position: absolute; inset: 0; background: url('assets/texture-walnut.webp?v=2d3042ed'); -webkit-mask-image: radial-gradient(closest-side, transparent 72%, #000); mask-image: radial-gradient(closest-side, transparent 72%, #000); mix-blend-mode: soft-light; opacity: 0.5; pointer-events: none; }
   
 </style>
 
-    <link rel="stylesheet" href="assets/theme.css?v=ddfd0ce1">
+    <link rel="stylesheet" href="assets/theme.css?v=c6dad1e0">
     <script>
       document.documentElement.classList.add('js');
       window.themeRoutes = {
@@ -129,14 +127,14 @@
         suggest: "/search/suggest"
       };
     </script>
-    <script src="assets/preview.js?v=a4bb6320"></script>
-<script src="assets/theme.js?v=4b0729ec" defer="defer"></script>
+    <script src="assets/preview.js?v=8659efbd"></script>
+<script src="assets/theme.js?v=c4d5d213" defer="defer"></script>
     <script src="assets/scenes.js?v=a0fc1e56" defer="defer"></script>
     
   </head>
   <body class="template-search">
     <a class="skip-link" href="#main">Skip to content</a>
-    <div id="shopify-section-announcement" class="shopify-section"><div class="announcement" role="region" aria-label="Announcement"><span>Handmade the traditional way, from native sugarcane</span></div></div><div id="shopify-section-header" class="shopify-section"><header class="header" data-header>
+    <div id="shopify-section-header" class="shopify-section"><header class="header" data-header>
   <div class="wrap header__bar">
     <button class="icon-button header__menu" type="button" data-open="menu-drawer" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
 </button>
@@ -155,7 +153,15 @@
             <div>
               <p class="dropdown__title">Jaggery</p>
               <ul>
-                <li><a href="collection-plain-jaggery-cubes.html">Plain Jaggery Cubes</a></li><li><a href="collection-flavoured-jaggery-cubes.html">Flavoured Jaggery Cubes</a></li><li><a href="collection-plain-jaggery-powder.html">Plain Jaggery Powder</a></li><li><a href="collection-flavoured-jaggery-powder.html">Flavoured Jaggery Powder</a></li><li><a href="collection-liquid-jaggery.html">Liquid Jaggery</a></li><li><a href="collection-jaggery-bars.html">Jaggery Bars</a></li>
+                <li>
+      <a href="collection-jaggery-cubes.html">Jaggery Cubes</a><ul class="split-links"><li><a href="collection-jaggery-cubes-classic.html">Classic<span class="visually-hidden"> (unflavoured) Jaggery Cubes</span></a></li>
+<li><a href="collection-jaggery-cubes-flavoured.html">Flavoured<span class="visually-hidden"> Jaggery Cubes</span></a></li>
+</ul></li><li>
+      <a href="collection-jaggery-powder.html">Jaggery Powder</a><ul class="split-links"><li><a href="collection-jaggery-powder-classic.html">Classic<span class="visually-hidden"> (unflavoured) Jaggery Powder</span></a></li>
+<li><a href="collection-jaggery-powder-flavoured.html">Flavoured<span class="visually-hidden"> Jaggery Powder</span></a></li>
+</ul></li><li>
+      <a href="collection-jaggery-bars.html">Jaggery Bars</a></li><li>
+      <a href="collection-liquid-jaggery.html">Liquid Jaggery</a></li>
                 <li><a class="link" href="collection-all.html">See all jaggery</a></li>
               </ul>
             </div>
@@ -166,7 +172,7 @@
           </div>
         </li>
       </ul>
-      <ul class="nav__pages"><li><a href="gifting.html">Gifting</a></li><li><a href="about.html">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <ul class="nav__pages"><li><a href="about.html">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="gifting.html">Gifting</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul>
     </nav>
 
     <div class="header__actions"><button class="icon-button header__scheme" type="button" data-scheme-toggle data-follow-device aria-pressed="false" aria-label="Dark mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg>
@@ -187,10 +193,18 @@
 </button>
   </div>
   <div class="drawer__body">
-    <ul class="drawer__types"><li><a href="collection-plain-jaggery-cubes.html">Plain Jaggery Cubes</a></li><li><a href="collection-flavoured-jaggery-cubes.html">Flavoured Jaggery Cubes</a></li><li><a href="collection-plain-jaggery-powder.html">Plain Jaggery Powder</a></li><li><a href="collection-flavoured-jaggery-powder.html">Flavoured Jaggery Powder</a></li><li><a href="collection-liquid-jaggery.html">Liquid Jaggery</a></li><li><a href="collection-jaggery-bars.html">Jaggery Bars</a></li></ul>
+    <ul class="drawer__types"><li>
+      <a href="collection-jaggery-cubes.html">Jaggery Cubes</a><ul class="split-links"><li><a href="collection-jaggery-cubes-classic.html">Classic<span class="visually-hidden"> (unflavoured) Jaggery Cubes</span></a></li>
+<li><a href="collection-jaggery-cubes-flavoured.html">Flavoured<span class="visually-hidden"> Jaggery Cubes</span></a></li>
+</ul></li><li>
+      <a href="collection-jaggery-powder.html">Jaggery Powder</a><ul class="split-links"><li><a href="collection-jaggery-powder-classic.html">Classic<span class="visually-hidden"> (unflavoured) Jaggery Powder</span></a></li>
+<li><a href="collection-jaggery-powder-flavoured.html">Flavoured<span class="visually-hidden"> Jaggery Powder</span></a></li>
+</ul></li><li>
+      <a href="collection-jaggery-bars.html">Jaggery Bars</a></li><li>
+      <a href="collection-liquid-jaggery.html">Liquid Jaggery</a></li></ul>
     <p class="drawer__label">More from the farm</p>
     <ul class="drawer__types"><li><span class="future"><span>A2 Ghee</span><small>Coming soon</small></span></li><li><span class="future"><span>Pulses</span><small>Coming soon</small></span></li><li><span class="future"><span>Grains & Cereals</span><small>Coming soon</small></span></li></ul>
-    <ul class="drawer__pages"><li><a href="gifting.html">Gifting</a></li><li><a href="about.html">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul><button class="scheme-switch" type="button" data-scheme-toggle aria-pressed="false">Dark mode<span aria-hidden="true"></span></button></div>
+    <ul class="drawer__pages"><li><a href="about.html">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="gifting.html">Gifting</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li></ul><button class="scheme-switch" type="button" data-scheme-toggle aria-pressed="false">Dark mode<span aria-hidden="true"></span></button></div>
 </dialog>
 
 <dialog class="search-dialog" id="search-dialog" aria-label="Search">
@@ -209,7 +223,8 @@
 
 
 </div>
-    <main id="main" tabindex="-1"><div id="shopify-section-main" class="shopify-section"><div class="wrap page">
+    <main id="main" tabindex="-1">
+      <div id="shopify-section-main" class="shopify-section"><div class="wrap page">
   <h1>Search</h1>
   <form class="search-dialog__row" action="search.html" method="get" role="search">
     <label class="visually-hidden" for="search-page">Search the shop</label>
@@ -229,12 +244,16 @@
       <nav aria-label="Jaggery">
         <h2>Jaggery</h2>
         <ul>
-          <li><a href="collection-plain-jaggery-cubes.html">Plain Jaggery Cubes</a></li><li><a href="collection-flavoured-jaggery-cubes.html">Flavoured Jaggery Cubes</a></li><li><a href="collection-plain-jaggery-powder.html">Plain Jaggery Powder</a></li><li><a href="collection-flavoured-jaggery-powder.html">Flavoured Jaggery Powder</a></li><li><a href="collection-liquid-jaggery.html">Liquid Jaggery</a></li><li><a href="collection-jaggery-bars.html">Jaggery Bars</a></li>
+          <li>
+      <a href="collection-jaggery-cubes.html">Jaggery Cubes</a></li><li>
+      <a href="collection-jaggery-powder.html">Jaggery Powder</a></li><li>
+      <a href="collection-jaggery-bars.html">Jaggery Bars</a></li><li>
+      <a href="collection-liquid-jaggery.html">Liquid Jaggery</a></li>
         </ul>
       </nav>
       <nav aria-label="Store information">
         <h2>Information</h2>
-        <ul><li><a href="gifting.html">Gifting</a></li><li><a href="about.html">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul>
+        <ul><li><a href="about.html">About</a></li><li><a href="our-farm.html">Our Farm</a></li><li><a href="gifting.html">Gifting</a></li><li><a href="help.html">Help</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul>
       </nav><div class="footer__news">
           <h2>Hear when new products arrive</h2><form method="post" id="footer-newsletter" data-preview-form><input type="hidden" name="contact[tags]" value="newsletter">
               <label for="newsletter-email">Email</label>
@@ -257,12 +276,12 @@
 </button>
   </div>
   <div class="cart" data-cart data-count="0"><div class="cart__empty">
-        <svg class="art" viewBox="0 0 400 400" style="--j1:#CF9142;--j2:#A96C28;--j3:#7A4818;--f:#5E7440" aria-hidden="true" focusable="false"><ellipse cx="200" cy="336" rx="140" ry="18" fill="#7A4E2E" opacity=".22"/>
+        <svg class="art" viewBox="0 0 400 400" style="--j1:#CF9142;--j2:#A96C28;--j3:#7A4818;--f:#5E7440" aria-hidden="true" focusable="false"><ellipse cx="200" cy="336" rx="140" ry="18" fill="#53321F" opacity=".22"/>
       <g stroke-width="8" stroke-linejoin="round">
         <path d="M118 160l52-22 46 26-52 24z" fill="var(--j1)" stroke="var(--j1)"/><path d="M118 160l46 28v58l-46-26z" fill="var(--j2)" stroke="var(--j2)"/><path d="M216 164l-52 24v58l52-24z" fill="var(--j3)" stroke="var(--j3)"/>
         <path d="M224 158l46-24 48 24-46 26z" fill="var(--j1)" stroke="var(--j1)"/><path d="M224 158l48 26v60l-48-24z" fill="var(--j2)" stroke="var(--j2)"/><path d="M318 158l-46 26v60l46-26z" fill="var(--j3)" stroke="var(--j3)"/>
         <path d="M168 96l50-26 44 32-50 26z" fill="var(--j1)" stroke="var(--j1)"/><path d="M168 96l44 32v58l-44-30z" fill="var(--j2)" stroke="var(--j2)"/><path d="M262 102l-50 26v58l50-26z" fill="var(--j3)" stroke="var(--j3)"/>
-      </g><path d="M66 208h268q0 86-70 124H136q-70-38-70-124z" fill="#8A5A36"/><path d="M212 208h122q0 86-70 124h-46q44-40-6-124z" fill="#7A4E2E"/><path d="M58 202h284v14H58z" fill="#A87346"/>
+      </g><path d="M66 208h268q0 86-70 124H136q-70-38-70-124z" fill="#8A5A36"/><path d="M212 208h122q0 86-70 124h-46q44-40-6-124z" fill="#53321F"/><path d="M58 202h284v14H58z" fill="#A87346"/>
       <path d="M96 244q60 18 120 8M112 276q50 14 100 6" stroke="#A87346" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/></svg>
 
         <p>Your bag is empty.</p>
