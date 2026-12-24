@@ -108,6 +108,10 @@
     --dark-ink: #F1EBDC;
   }
   
+    @media (max-width: 759px) {
+      main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-olive.svg?v=e40f7356'); }
+      [data-theme='dark'] main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-beige.svg?v=831a8044'); }
+    }
     .cane__top { background-image: url('assets/cane-top-olive.svg?v=f63e53b8'); }
     .cane__stem { background-image: url('assets/cane-olive.svg?v=ddcf83f4'); }
     [data-theme='dark'] .cane__top { background-image: url('assets/cane-top-beige.svg?v=006c1499'); }
@@ -115,7 +119,7 @@
   
 </style>
 
-    <link rel="stylesheet" href="assets/theme.css?v=29901021">
+    <link rel="stylesheet" href="assets/theme.css?v=ddfd0ce1">
     <script>
       document.documentElement.classList.add('js');
       window.themeRoutes = {
@@ -126,7 +130,7 @@
       };
     </script>
     <script src="assets/preview.js?v=a4bb6320"></script>
-<script src="assets/theme.js?v=656189f6" defer="defer"></script>
+<script src="assets/theme.js?v=4b0729ec" defer="defer"></script>
     <script src="assets/scenes.js?v=a0fc1e56" defer="defer"></script>
     
   </head>
@@ -297,6 +301,12 @@
         </div></form><button class="link" type="button" data-open="bulk-dialog">Ask for a bulk price</button><div class="rte product__description"><p>Roasted peanuts set in jaggery. Contains peanuts.</p><table><tr><th>Ingredients</th><td>Sugarcane jaggery, peanuts</td></tr><tr><th>Storage</th><td>Keep the pack closed, away from sunlight and moisture</td></tr><tr><th>Comes in</th><td>A box</td></tr></table></div>
     </div>
   </div>
+  <div class="buy-bar" data-buy-bar>
+    <p class="buy-bar__text"><span>Peanut Jaggery Bar</span><span data-price><span class="price"><span>₹300</span>
+</span>
+</span></p>
+    <button class="button" type="submit" form="product-form" data-add-button>Add to bag</button>
+  </div>
   <script type="application/json" data-variants>
     [{
           "id": 5140,
@@ -327,7 +337,7 @@
       <button class="button" type="submit">Send request</button></form></dialog></div><div id="shopify-section-related" class="shopify-section"><section class="section section--tint">
     <div class="wrap">
       <div class="section-head"><h2>More from Jaggery Bars</h2><a class="link" href="collection-jaggery-bars.html">See all</a></div>
-      <ul class="grid"><li><article class="card">
+      <ul class="grid rail" data-rail><li><article class="card">
   <a class="card__media" href="product-plain-jaggery-bar.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-bars.jpg?v=2302dd49" width="800" height="800" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-plain-jaggery-bar.html">Plain Jaggery Bar</a></h3>

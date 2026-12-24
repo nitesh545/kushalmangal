@@ -108,6 +108,10 @@
     --dark-ink: #F1EBDC;
   }
   
+    @media (max-width: 759px) {
+      main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-olive.svg?v=e40f7356'); }
+      [data-theme='dark'] main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-beige.svg?v=831a8044'); }
+    }
     .cane__top { background-image: url('assets/cane-top-olive.svg?v=f63e53b8'); }
     .cane__stem { background-image: url('assets/cane-olive.svg?v=ddcf83f4'); }
     [data-theme='dark'] .cane__top { background-image: url('assets/cane-top-beige.svg?v=006c1499'); }
@@ -115,7 +119,7 @@
   
 </style>
 
-    <link rel="stylesheet" href="assets/theme.css?v=29901021">
+    <link rel="stylesheet" href="assets/theme.css?v=ddfd0ce1">
     <script>
       document.documentElement.classList.add('js');
       window.themeRoutes = {
@@ -126,7 +130,7 @@
       };
     </script>
     <script src="assets/preview.js?v=a4bb6320"></script>
-<script src="assets/theme.js?v=656189f6" defer="defer"></script>
+<script src="assets/theme.js?v=4b0729ec" defer="defer"></script>
     <script src="assets/scenes.js?v=a0fc1e56" defer="defer"></script>
     
   </head>
@@ -277,7 +281,7 @@
 </div><div id="shopify-section-categories" class="shopify-section"><section class="section categories" id="shop-by-category">
   <div class="wrap">
     <h2>Shop by category</h2>
-    <ul class="categories__list">
+    <ul class="categories__list rail" data-rail>
       <li><a class="is-open" href="collection-all.html">
 <svg class="line-art" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M32 88V34M40 88V34M32 50h8M32 66h8M58 88V44M66 88V44M58 58h8M58 74h8"/><path d="M36 34C30 20 20 16 8 20c12 2 20 8 28 14zM36 34c-2-14 2-22 10-28 2 12-2 20-10 28zM36 34c8-8 16-8 24-2-10-1-16 0-24 2zM62 44c-1-12 3-18 9-22 2 10-2 16-9 22zM62 44c8-7 16-6 26 2-10-2-18-3-26-2z"/><path d="M14 88h72"/></svg>
 <span>Jaggery</span></a></li>
@@ -336,7 +340,7 @@
       <h2>Best sellers</h2>
       <a class="link" href="collection-all.html">See all jaggery</a>
     </div>
-    <ul class="grid grid--five"><li><article class="card">
+    <ul class="grid grid--five rail" data-rail><li><article class="card">
   <a class="card__media" href="product-plain-jaggery-cubes.html" tabindex="-1" aria-hidden="true"><span class="pack">
     <img src="assets/photo-pack-cubes.jpg?v=78eaca01" width="800" height="800" alt="" loading="lazy"></span></a>
   <h3 class="card__title"><a href="product-plain-jaggery-cubes.html">Plain Jaggery Cubes</a></h3>
@@ -465,7 +469,7 @@
 </div><div id="shopify-section-reviews" class="shopify-section"><section class="section">
   <div class="wrap">
     <div class="section-head"><h2>What families say</h2></div>
-    <ul class="reviews"><li >
+    <ul class="reviews rail" data-rail><li >
           <figure>
             <blockquote>Placeholder for a customer review. Two or three sentences about what they bought and how they use it.</blockquote>
             <figcaption><b>Customer name</b><span>Product they bought</span></figcaption>
@@ -506,7 +510,7 @@
     <div class="section-head">
       <h2>Watch and follow the farm</h2><ul class="social-links"><li><a class="button button--small button--outline" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a class="button button--small button--outline" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li></ul>
     </div>
-    <ul class="videos"><li >
+    <ul class="videos rail" data-rail><li >
           <div class="video-link"><div class="scene" data-scene="press" data-maps="assets/scene-maps.png?v=6e9fd7aa">
   <img src="assets/scene-press.jpg?v=00ec118d" width="1200" height="734" loading="lazy" alt="">
   <p class="scene__note">Video goes here. Photo by <a href="https://www.flickr.com/photos/vijay_chennupati/6095229533" target="_blank" rel="noopener" title="Cropped and animated">Vijay Chennupati</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY</a></p>

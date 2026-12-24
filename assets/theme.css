@@ -508,14 +508,12 @@ dialog::backdrop { background: rgb(24 45 33 / .55); }
 
 /* Sugarcane down the home page. It has a lane of its own on the left; the sections keep the same space
    on the right, so they stay centred and nothing sits on the drawing. Green sections cover it. */
+@media (min-width: 760px) {
 main:has(> .cane) { --lane: clamp(32px, 9.4vw, 136px); --outside: max(0px, (100vw - 1440px) / 2); position: relative; isolation: isolate; }
 main:has(> .cane) > .shopify-section:not(:has(.hero)) { --gutter: max(48px, var(--lane) - var(--outside)); }
 .cane { --space: max(var(--lane), var(--outside) + 48px); --cane-width: min(var(--space) * .78, 150px); position: absolute; z-index: -1; top: var(--cane-start, 800px); bottom: 0; left: calc((var(--space) - var(--cane-width)) * .4); width: var(--cane-width); display: flex; flex-direction: column; overflow: hidden; pointer-events: none; }
 .cane__top { flex: none; aspect-ratio: 200 / 640; background-size: 100% auto; background-repeat: no-repeat; }
 .cane__stem { flex: 1; background-size: 100% auto; background-repeat: repeat-y; }
-@media (max-width: 699px) {
-  main:has(> .cane) > .shopify-section:not(:has(.hero)) { --gutter: var(--lane); }
-  .cane { --cane-width: 46px; left: -19px; }
 }
 
 /* Carousels on the About page */
@@ -567,3 +565,183 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
   .card__title, .categories__list li > *, .hero__about, .hero__follow, .link, .drawer__label { font-weight: 400; }
 }
 @media (prefers-reduced-motion: reduce) { .achievement img { animation: none; } :is(.button--glass, .nav button, .nav__pages a, .header__bar .icon-button):is(:hover, :active, .is-pressed) { transform: none; } }
+
+.buy-bar { display: none; }
+
+/* Phones. A layout of its own rather than the desktop one stacked up: one screen of hero, rows that
+   swipe sideways, and buttons within reach of a thumb. Everything here stays below 760px. */
+@media (max-width: 759px) {
+  :root { --gutter: 16px; --band: 44px; --radius: 12px; }
+  html { scroll-padding-top: 76px; }
+  body { -webkit-tap-highlight-color: transparent; }
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  .section-head { flex-wrap: nowrap; gap: 16px; margin-bottom: 18px; }
+  .section-head > .link { flex: none; font-size: .9375rem; }
+  .rte--large, .collection-head { font-size: 1rem; }
+  .button { border-width: 1.5px; }
+  .button--large { min-height: 52px; font-size: 1.0625rem; }
+  .button:active, .card:active, .kind a:active { scale: .98; }
+  .link { padding-block: 6px; }
+
+  /* Header */
+  .announcement { padding: 6px 10px; font-size: clamp(.6875rem, 3.3vw, .8125rem); }
+  .header__bar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; min-height: 60px; }
+  .header__menu { justify-self: start; }
+  .header .logo { width: min(var(--logo-width, 170px), 130px); }
+
+  /* Hero: the photo fills the screen, the words sit in its quiet top and the button near the thumb */
+  .hero__media { background: var(--green-dark); }
+  .hero__media :is(img, video) { inset: auto 0 0; height: 84%; object-position: 46% 100%; -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
+  .hero__media::after { height: 46%; background: linear-gradient(transparent, rgb(16 36 24 / .62) 45%, rgb(16 36 24 / .92)); }
+  .hero--dark .hero__media::after { background: linear-gradient(transparent, rgb(234 221 198 / .7) 45%, rgb(234 221 198 / .95)); }
+  .hero__copy { min-height: clamp(520px, calc(100svh - 128px), 760px); padding: 26px 20px 20px; }
+  .hero__text { font-size: clamp(2.375rem, 11.4vw, 3.25rem); line-height: 1.04; }
+  .hero__forms { margin-top: 12px; font-size: 1.0625rem; }
+  .hero__intro { display: none; }
+  .hero__years { order: 1; }
+  .hero__years b { font-size: 1.375rem; }
+  .hero__years span { font-size: .9375rem; }
+  .hero__actions { order: 2; flex-wrap: nowrap; gap: 16px; margin-top: 16px; }
+  .hero__actions .button { flex: 1; min-height: 54px; padding-inline: 12px; }
+  .hero__about { white-space: nowrap; }
+
+  /* Reels: full width, with the words above */
+  .hero__reels { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 32px var(--gutter) 36px; }
+  .hero__reels-text { order: -1; grid-template-columns: 1fr auto; gap: 4px 16px; }
+  .hero__reels-text p { grid-column: 1 / -1; font-size: .9375rem; opacity: .85; }
+  .hero__follow { grid-area: 3 / 1 / auto / -1; padding: 4px 0; }
+  .reels { justify-self: center; width: 100%; max-width: 440px; aspect-ratio: 4 / 5; border-radius: 18px; touch-action: pan-y; }
+  .reels:has(.reel--youtube, .reel--instagram) { width: min(100%, 320px); aspect-ratio: 9 / 16; }
+
+  /* Rows that swipe. The next item always shows a little, so it is clear there is more. */
+  .rail { position: relative; display: flex; flex-wrap: nowrap; gap: 12px; max-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > li { flex: none; scroll-snap-align: start; }
+
+  /* A stalk of sugarcane laid between the sections, in place of the one standing at the side */
+  .cane { display: none; }
+  main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { content: ''; display: block; height: 60px; margin: -28px 0 14px; background-position: 0 50%; background-size: auto 60px; background-repeat: repeat-x; }
+  main:has(> .cane) > .shopify-section > .range-photo::before { display: none; }
+  main:has(> .cane) > .shopify-section > .range-photo { padding-top: 0; padding-bottom: 0; }
+
+  /* Categories and kinds */
+  .categories { padding-top: 40px; }
+  .categories__list { margin-block: 16px 20px; }
+  .categories__list li > * { flex-direction: row; align-items: center; flex-wrap: nowrap; gap: 8px; min-height: 48px; padding: 6px 16px 6px 12px; border-radius: 24px; white-space: nowrap; font-size: .9375rem; }
+  .categories__list .line-art { width: 28px; }
+  .categories__list small { font-size: .8125rem; }
+  .kinds { gap: 22px 12px; }
+  .kind__text { gap: 3px; padding-top: 10px; }
+  .kind__text b { font-size: 1rem; line-height: 1.25; }
+  .kind__text > span { font-size: .875rem; line-height: 1.4; }
+
+  /* Product cards */
+  .grid { gap: 12px; }
+  .grid > li > .card { overflow: hidden; background: var(--surface); border-radius: var(--radius); }
+  .grid > li > .card .card__media { border-radius: 0; }
+  .grid > li > .card .card__title { margin: 12px 12px 4px; font-size: 1rem; line-height: 1.3; }
+  .grid > li > .card :is(.card__buy, .card__note) { padding: 0 12px 12px; }
+  .card__buy > .price { flex: 1 0 100%; }
+  .card__buy > .button, .card__buy > form { flex: 1; }
+  .card__buy .button { width: 100%; }
+  .grid.rail > li { width: min(62vw, 260px); }
+  .grid--three.rail > li { width: min(70vw, 300px); }
+  .grid--five.rail > li:last-child:nth-child(odd) .card__media { aspect-ratio: 1; }
+  .grid--five.rail > li:last-child:nth-child(odd) .pack__flavour { width: 32%; }
+  .grid--five:not(.rail) > li:last-child:nth-child(odd) .card__media { aspect-ratio: 1.8; }
+
+  /* The range photo runs edge to edge */
+  .range-photo img { width: calc(100% + 2 * var(--gutter)); max-width: none; margin: 20px calc(-1 * var(--gutter)) 0; border-radius: 0; }
+
+  /* How it is made: a list to scan, not six posters */
+  .process__head { gap: 8px; margin-bottom: 24px; }
+  .process__steps { gap: 0; grid-template-columns: minmax(0, 1fr); }
+  .process__steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; align-content: center; padding-block: 16px; border-top: 1px solid rgb(255 255 255 / .16); }
+  .process__media { grid-row: 1 / span 9; align-self: center; margin: 0; }
+  .process__media .line-art { width: 56px; }
+  .process__media img { aspect-ratio: 1; }
+  .process h3 { margin-bottom: 2px; font-size: 1.0625rem; }
+  .process li p { font-size: .9375rem; line-height: 1.5; opacity: .9; }
+
+  /* Story, reviews, videos */
+  .split { gap: 22px; }
+  .farm-story h2 { margin-bottom: 10px; }
+  .farm-story__links { margin-top: 20px; }
+  .founder__inner { gap: 22px; }
+  .founder blockquote { font-size: 1.375rem; margin-bottom: 14px; }
+  .reviews.rail > li { width: min(80vw, 340px); padding: 20px; background: var(--surface); border-radius: var(--radius); }
+  .reviews figure { display: flex; flex-direction: column; height: 100%; }
+  .reviews blockquote { flex: 1; font-size: 1.1875rem; line-height: 1.45; }
+  .videos.rail > li { width: min(80vw, 340px); }
+  .section-head:has(.social-links) { flex-direction: column; gap: 12px; }
+  .scene__note { padding: 2px 8px; font-size: .625rem; }
+
+  /* Shop */
+  .page { padding-top: 14px; }
+  .page h1 { margin-bottom: 8px; }
+  .breadcrumbs { margin-bottom: 14px; font-size: .875rem; }
+  .breadcrumbs ol { flex-wrap: nowrap; white-space: nowrap; }
+  .breadcrumbs li:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .collection-head { margin-bottom: 14px; }
+  .chips { gap: 8px; }
+  .chips--kinds { margin-bottom: 10px; }
+  .chips a { font-size: .9375rem; white-space: nowrap; }
+  .toolbar { gap: 10px; margin-bottom: 14px; }
+  .sort { margin-left: 0; gap: 8px; font-size: .9375rem; color: var(--muted); }
+  .sort .field { min-height: 44px; width: auto; padding: 6px 8px; border-color: transparent; background-color: transparent; color: var(--ink); font-weight: 500; }
+
+  /* Product */
+  .product { gap: 20px; }
+  .gallery__stage { margin-inline: calc(-1 * var(--gutter)); }
+  .gallery__track { border-radius: 0; }
+  .gallery__thumbs { display: flex; justify-content: center; gap: 8px; }
+  .gallery__thumbs li { flex: 0 1 52px; }
+  .gallery__thumbs button { border-radius: 8px; }
+  .product__info h1 { margin-bottom: 4px; }
+  .product__price { margin-bottom: 16px; font-size: 1.375rem; }
+  .product__form { gap: 16px; }
+  .options label { flex: 1; }
+  .product__buy { flex-wrap: nowrap; }
+  .product__buy .button { flex: 1 1 0; min-width: 0; padding-inline: 12px; white-space: normal; }
+  .product__buy .qty { flex: none; }
+  .product__buy .qty input { width: 36px; min-width: 36px; }
+  .product__description { margin-top: 20px; }
+  .buy-bar { position: fixed; z-index: 15; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); box-shadow: 0 -10px 24px -16px rgb(24 45 33 / .4); visibility: hidden; transform: translateY(100%); transition: transform .2s, visibility .2s; }
+  .buy-bar.is-visible { visibility: visible; transform: none; }
+  .buy-bar__text { min-width: 0; line-height: 1.35; }
+  .buy-bar__text > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .buy-bar .button { flex: none; }
+  .has-buy-bar .toast { bottom: 92px; }
+  .has-buy-bar .footer { padding-bottom: 96px; }
+
+  /* Farm, gifting, bag, menus */
+  .farm-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .farm-gallery li:is(:nth-child(3n + 1), :last-child:nth-child(3n + 2)) { grid-column: 1 / -1; }
+  .farm-gallery li:not(:nth-child(3n + 1), :last-child:nth-child(3n + 2)) :is(.scene, img) { aspect-ratio: 1; }
+  .farm-gallery .scene img { aspect-ratio: auto !important; }
+  .farm-gallery figcaption { font-size: .9375rem; }
+  .form--panel { border-radius: var(--radius); }
+  .form--panel .button { width: 100%; }
+  .gift-hero__inner { gap: 20px; padding-block: 28px; }
+  .gift-hero .rte { margin: 10px 0 20px; }
+  .gift-hero .button { width: 100%; }
+  .gift-steps ol { gap: 14px; margin-top: 18px; }
+  .gift-steps li { padding-top: 12px; border-top-width: 1px; }
+  .cart-page { gap: 24px; }
+  .drawer__body { padding-inline: 20px; }
+  .drawer__pages { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .search-dialog { padding: 14px 0; }
+  .search-dialog__row { margin-bottom: 8px; }
+  .search-dialog__row .button { display: none; } /* The keyboard has a search key. */
+
+  /* Footer */
+  .footer { padding-top: 36px; }
+  .footer .logo { width: 150px; margin-bottom: 14px; }
+  .footer__top { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .footer__brand, .footer__news { grid-column: 1 / -1; }
+  .footer__news { order: 1; }
+  .footer h2 { font-size: 1.0625rem; margin-bottom: 4px; }
+  .footer nav a { padding: 8px 0; font-size: .9375rem; line-height: 1.35; }
+  .footer__bottom { margin-top: 28px; font-size: .875rem; gap: 4px 20px; }
+}

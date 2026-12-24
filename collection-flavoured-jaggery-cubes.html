@@ -108,6 +108,10 @@
     --dark-ink: #F1EBDC;
   }
   
+    @media (max-width: 759px) {
+      main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-olive.svg?v=e40f7356'); }
+      [data-theme='dark'] main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-beige.svg?v=831a8044'); }
+    }
     .cane__top { background-image: url('assets/cane-top-olive.svg?v=f63e53b8'); }
     .cane__stem { background-image: url('assets/cane-olive.svg?v=ddcf83f4'); }
     [data-theme='dark'] .cane__top { background-image: url('assets/cane-top-beige.svg?v=006c1499'); }
@@ -115,7 +119,7 @@
   
 </style>
 
-    <link rel="stylesheet" href="assets/theme.css?v=29901021">
+    <link rel="stylesheet" href="assets/theme.css?v=ddfd0ce1">
     <script>
       document.documentElement.classList.add('js');
       window.themeRoutes = {
@@ -126,7 +130,7 @@
       };
     </script>
     <script src="assets/preview.js?v=a4bb6320"></script>
-<script src="assets/theme.js?v=656189f6" defer="defer"></script>
+<script src="assets/theme.js?v=4b0729ec" defer="defer"></script>
     <script src="assets/scenes.js?v=a0fc1e56" defer="defer"></script>
     
   </head>
@@ -214,7 +218,7 @@
   <div class="collection-head">
     <h1>Flavoured Jaggery Cubes</h1><p>The same cubes with spices stirred in</p></div>
 
-  <ul class="chips chips--kinds" aria-label="Kinds of jaggery">
+  <ul class="chips chips--kinds rail" data-rail aria-label="Kinds of jaggery">
     <li><a href="collection-all.html">All</a></li><li><a href="collection-plain-jaggery-cubes.html">Plain Jaggery Cubes</a></li><li><a href="collection-flavoured-jaggery-cubes.html" aria-current="page">Flavoured Jaggery Cubes</a></li><li><a href="collection-plain-jaggery-powder.html">Plain Jaggery Powder</a></li><li><a href="collection-flavoured-jaggery-powder.html">Flavoured Jaggery Powder</a></li><li><a href="collection-liquid-jaggery.html">Liquid Jaggery</a></li><li><a href="collection-jaggery-bars.html">Jaggery Bars</a></li></ul><div class="toolbar"><form class="sort" method="get">
         <label for="sort-by">Sort by</label><select class="field" id="sort-by" name="sort_by" data-auto-submit><option value="manual" selected>Featured</option><option value="price-ascending">Price, low to high</option><option value="price-descending">Price, high to low</option><option value="title-ascending">Alphabetically, A-Z</option></select>
         <noscript><button class="button button--small" type="submit">Sort</button></noscript>

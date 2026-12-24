@@ -108,6 +108,10 @@
     --dark-ink: #F1EBDC;
   }
   
+    @media (max-width: 759px) {
+      main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-olive.svg?v=e40f7356'); }
+      [data-theme='dark'] main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-beige.svg?v=831a8044'); }
+    }
     .cane__top { background-image: url('assets/cane-top-olive.svg?v=f63e53b8'); }
     .cane__stem { background-image: url('assets/cane-olive.svg?v=ddcf83f4'); }
     [data-theme='dark'] .cane__top { background-image: url('assets/cane-top-beige.svg?v=006c1499'); }
@@ -115,7 +119,7 @@
   
 </style>
 
-    <link rel="stylesheet" href="assets/theme.css?v=29901021">
+    <link rel="stylesheet" href="assets/theme.css?v=ddfd0ce1">
     <script>
       document.documentElement.classList.add('js');
       window.themeRoutes = {
@@ -126,7 +130,7 @@
       };
     </script>
     <script src="assets/preview.js?v=a4bb6320"></script>
-<script src="assets/theme.js?v=656189f6" defer="defer"></script>
+<script src="assets/theme.js?v=4b0729ec" defer="defer"></script>
     <script src="assets/scenes.js?v=a0fc1e56" defer="defer"></script>
     
   </head>
@@ -289,6 +293,12 @@
           <button class="button button--large" type="submit" name="add" data-add-button>Add to bag</button>
         </div></form><button class="link" type="button" data-open="bulk-dialog">Ask for a bulk price</button><div class="rte product__description"><p>Plain jaggery cut into cubes. Drop one into chai, or have a piece after lunch.</p><table><tr><th>Ingredients</th><td>Sugarcane jaggery</td></tr><tr><th>Storage</th><td>Keep the pack closed, away from sunlight and moisture</td></tr><tr><th>Comes in</th><td>A jar</td></tr></table></div>
     </div>
+  </div>
+  <div class="buy-bar" data-buy-bar>
+    <p class="buy-bar__text"><span>Plain Jaggery Cubes</span><span data-price><span class="price"><span>₹150</span>
+</span>
+</span></p>
+    <button class="button" type="submit" form="product-form" data-add-button>Add to bag</button>
   </div>
   <script type="application/json" data-variants>
     [{

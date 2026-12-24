@@ -108,6 +108,10 @@
     --dark-ink: #F1EBDC;
   }
   
+    @media (max-width: 759px) {
+      main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-olive.svg?v=e40f7356'); }
+      [data-theme='dark'] main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-beige.svg?v=831a8044'); }
+    }
     .cane__top { background-image: url('assets/cane-top-olive.svg?v=f63e53b8'); }
     .cane__stem { background-image: url('assets/cane-olive.svg?v=ddcf83f4'); }
     [data-theme='dark'] .cane__top { background-image: url('assets/cane-top-beige.svg?v=006c1499'); }
@@ -115,7 +119,7 @@
   
 </style>
 
-    <link rel="stylesheet" href="assets/theme.css?v=29901021">
+    <link rel="stylesheet" href="assets/theme.css?v=ddfd0ce1">
     <script>
       document.documentElement.classList.add('js');
       window.themeRoutes = {
@@ -126,7 +130,7 @@
       };
     </script>
     <script src="assets/preview.js?v=a4bb6320"></script>
-<script src="assets/theme.js?v=656189f6" defer="defer"></script>
+<script src="assets/theme.js?v=4b0729ec" defer="defer"></script>
     <script src="assets/scenes.js?v=a0fc1e56" defer="defer"></script>
     
   </head>
@@ -306,7 +310,7 @@
     <div class="section-head">
       <h2>Watch and follow the farm</h2><ul class="social-links"><li><a class="button button--small button--outline" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a class="button button--small button--outline" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li></ul>
     </div>
-    <ul class="videos"><li >
+    <ul class="videos rail" data-rail><li >
           <div class="video-link"><div class="scene" data-scene="press" data-maps="assets/scene-maps.png?v=6e9fd7aa">
   <img src="assets/scene-press.jpg?v=00ec118d" width="1200" height="734" loading="lazy" alt="">
   <p class="scene__note">Video goes here. Photo by <a href="https://www.flickr.com/photos/vijay_chennupati/6095229533" target="_blank" rel="noopener" title="Cropped and animated">Vijay Chennupati</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY</a></p>

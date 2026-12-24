@@ -108,6 +108,10 @@
     --dark-ink: #F1EBDC;
   }
   
+    @media (max-width: 759px) {
+      main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-olive.svg?v=e40f7356'); }
+      [data-theme='dark'] main:has(> .cane) > .shopify-section:not(:has(.reviews, .grid--five)) > .section::before { background-image: url('assets/cane-line-beige.svg?v=831a8044'); }
+    }
     .cane__top { background-image: url('assets/cane-top-olive.svg?v=f63e53b8'); }
     .cane__stem { background-image: url('assets/cane-olive.svg?v=ddcf83f4'); }
     [data-theme='dark'] .cane__top { background-image: url('assets/cane-top-beige.svg?v=006c1499'); }
@@ -115,7 +119,7 @@
   
 </style>
 
-    <link rel="stylesheet" href="assets/theme.css?v=29901021">
+    <link rel="stylesheet" href="assets/theme.css?v=ddfd0ce1">
     <script>
       document.documentElement.classList.add('js');
       window.themeRoutes = {
@@ -126,7 +130,7 @@
       };
     </script>
     <script src="assets/preview.js?v=a4bb6320"></script>
-<script src="assets/theme.js?v=656189f6" defer="defer"></script>
+<script src="assets/theme.js?v=4b0729ec" defer="defer"></script>
     <script src="assets/scenes.js?v=a0fc1e56" defer="defer"></script>
     
   </head>
@@ -243,7 +247,7 @@
 </div><div id="shopify-section-team" class="shopify-section"><section class="section">
   <div class="wrap">
     <div class="section-head"><h2>The family and team</h2></div>
-    <ul class="grid grid--three"><li >
+    <ul class="grid grid--three rail" data-rail><li >
           <div class="card__media"><div class="scene" data-scene="stalks" data-maps="assets/scene-maps.png?v=6e9fd7aa">
   <img src="assets/scene-stalks.jpg?v=6dd7f119" width="1000" height="1000" loading="lazy" alt="">
   <p class="scene__note">Portrait goes here. Photo by <a href="https://www.flickr.com/photos/luigi_and_linda/15859030767" target="_blank" rel="noopener" title="Cropped and animated">Luigi Guarino</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY</a></p>
@@ -414,7 +418,7 @@
 </div><div id="shopify-section-reviews" class="shopify-section"><section class="section">
   <div class="wrap">
     <div class="section-head"><h2>What families say</h2></div>
-    <ul class="reviews"><li >
+    <ul class="reviews rail" data-rail><li >
           <figure>
             <blockquote>Placeholder for a customer review. Two or three sentences about what they bought and how they use it.</blockquote>
             <figcaption><b>Customer name</b><span>Product they bought</span></figcaption>

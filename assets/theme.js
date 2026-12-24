@@ -219,6 +219,19 @@
     placeCane();
   });
 
+  /* ---------- Rows that swipe sideways on phones ---------- */
+  function setUpRail(rail) {
+    // Someone using a keyboard needs to reach a row that scrolls. One that fits needs no extra stop.
+    new ResizeObserver(() => {
+      if (rail.scrollWidth > rail.clientWidth + 4) rail.tabIndex = 0;
+      else rail.removeAttribute('tabindex');
+    }).observe(rail);
+    const chosen = $('[aria-current]', rail);
+    if (chosen) rail.scrollLeft = chosen.offsetLeft - rail.offsetLeft - (rail.clientWidth - chosen.offsetWidth) / 2;
+  }
+  $$('[data-rail]').forEach(setUpRail);
+  document.addEventListener('shopify:section:load', (event) => $$('[data-rail]', event.target).forEach(setUpRail));
+
   /* ---------- Gift message: only sent when the panel is open ---------- */
   $$('[data-gift]').forEach((panel) => {
     const fields = $('fieldset', panel);
@@ -375,7 +388,16 @@
     const variants = JSON.parse($('[data-variants]', root).textContent);
     const radios = $$('[data-option]', root);
     const idInput = $('input[name="id"]', form);
-    const button = $('[data-add-button]', form);
+    const buttons = $$('[data-add-button]', root);
+    const bar = $('[data-buy-bar]', root);
+
+    // On phones the bar takes over once the main button has scrolled away.
+    if (bar) {
+      new IntersectionObserver(([entry]) => {
+        bar.classList.toggle('is-visible', !entry.isIntersecting);
+        document.body.classList.toggle('has-buy-bar', !entry.isIntersecting);
+      }, { rootMargin: '-70px 0px 20000px 0px' }).observe(buttons[0]); // Still below the screen counts as in view.
+    }
 
     const showMedia = (id) => {
       const slides = $$('[data-gallery-track] > li', root);
@@ -405,11 +427,13 @@
     radios.forEach((radio) => radio.addEventListener('change', () => {
       const variant = find(chosen());
       markUnavailable();
-      button.disabled = !variant?.available;
-      button.textContent = !variant ? 'Not made in this combination' : variant.available ? 'Add to bag' : 'Sold out';
+      buttons.forEach((button) => {
+        button.disabled = !variant?.available;
+        button.textContent = !variant ? 'Not made in this combination' : variant.available ? 'Add to bag' : 'Sold out';
+      });
       if (!variant) return;
       idInput.value = variant.id;
-      $('[data-price]', root).innerHTML = variant.price;
+      $$('[data-price]', root).forEach((price) => { price.innerHTML = variant.price; });
       if (variant.media) showMedia(variant.media);
       const url = new URL(location.href);
       url.searchParams.set('variant', variant.id);
@@ -735,6 +759,15 @@
     });
     $('[data-reel-prev]', root)?.addEventListener('click', () => show(current - 1));
     $('[data-reel-next]', root)?.addEventListener('click', () => show(current + 1));
+
+    // Swipe sideways to change the reel.
+    let touch;
+    root.addEventListener('touchstart', (event) => { [touch] = event.touches; }, { passive: true });
+    root.addEventListener('touchend', (event) => {
+      const [end] = event.changedTouches;
+      const x = end.clientX - touch.clientX;
+      if (slides.length > 1 && Math.abs(x) > 40 && Math.abs(x) > Math.abs(end.clientY - touch.clientY) * 1.5) show(current + (x < 0 ? 1 : -1));
+    }, { passive: true });
 
     new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
